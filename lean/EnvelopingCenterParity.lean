@@ -240,14 +240,13 @@ private theorem combination_even (xs : List (K × RootWord m n))
 
 variable [IsCharP K 0]
 
-/-- Every element of the ordinary center is fixed by the parity automorphism. -/
-theorem central_even (z : U K m n) (central : ∀ a : U K m n, z*a=a*z) :
+/-- The sum of the odd diagonal units already detects evenness. -/
+theorem even_of_oddDiagonal_commutator (z : U K m n) (commute : bracket oddDiagonal z=0) :
     parityAutomorphism z=z := by
   obtain ⟨xs,distinct,expansion,_⟩ := MatrixPBWTheorem.ordered_basis true z
   have zero : combination true (weightedTerms xs)=0 := by
     rw [← oddDiagonal_combination,expansion]
-    change oddDiagonal*z-z*oddDiagonal=0
-    rw [central oddDiagonal,AddCommGroup.sub_self]
+    exact commute
   have wt_distinct : ((weightedTerms xs).map Prod.snd).Nodup := by
     simpa only [weightedTerms,List.map_map,Function.comp_def] using distinct
   rw [← expansion]
@@ -271,6 +270,25 @@ theorem central_even (z : U K m n) (central : ∀ a : U K m n, z*a=a*z) :
       omega
     exact (Field.of_mul_eq_zero prod_eq).resolve_right nonzero
 
+
+theorem even_of_commuting_diagonal (z : U K m n) (commute : ∀ i : I m n, E i i*z=z*E i i) :
+    parityAutomorphism z=z := by
+  apply even_of_oddDiagonal_commutator
+  rw [oddDiagonal,bracket_sum]
+  have zero (i : I m n) : bracket (if p i then E i i else 0) z=0 := by
+    split
+    · change E i i*z-z*E i i=0
+      rw [commute,AddCommGroup.sub_self]
+    · change (0 : U K m n)*z-z*0=0
+      rw [Semiring.zero_mul,Semiring.mul_zero,AddCommGroup.sub_self]
+  unfold summation
+  rw [List.map_congr_left (g := fun _ => 0) (fun i _ => zero i)]
+  exact sumZero _
+
+/-- Every element of the ordinary center is fixed by the parity automorphism. -/
+theorem central_even (z : U K m n) (central : ∀ a : U K m n, z*a=a*z) :
+    parityAutomorphism z=z := even_of_commuting_diagonal z (fun _ => (central _).symm)
+
 /-- Concrete quantum commutation for every ordinary central element. -/
 theorem all_central_iterates_commute (mu : I m n → K) (simple : Function.Injective mu) (i : I m n)
     (z : U K m n) (central : ∀ a : U K m n, z*a=a*z) (r : Nat) :
@@ -280,5 +298,6 @@ theorem all_central_iterates_commute (mu : I m n → K) (simple : Function.Injec
 
 end EnvelopingCenterParity
 
+#print axioms EnvelopingCenterParity.even_of_commuting_diagonal
 #print axioms EnvelopingCenterParity.central_even
 #print axioms EnvelopingCenterParity.all_central_iterates_commute

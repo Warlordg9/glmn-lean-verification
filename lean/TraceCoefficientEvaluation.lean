@@ -208,7 +208,7 @@ private theorem horner_signed (t : K) (bit : Bool) (f : Nat → 𝒮) (k : Nat) 
     have eq : (fun d => -(f d)) = fun d => -(1 : 𝒮) * f d := funext (fun d => (h _).symm)
     rw [eq, horner_left, h]
 
-private theorem classical_shift_trace (t : K) (mu : Index m n → K) (k : Nat) :
+theorem classical_shift_trace (t : K) (mu : Index m n → K) (k : Nat) :
     PoissonShiftCoefficients.eval t (descending (classicalTraceCoefficient mu k) k) =
       shift (fun a => t*diagonalOffset mu a) (FiniteSupertraceCenter.classicalCasimir k) := by
   change horner t (fun d => SuperTensorTrace.summation (List.finRange (m+n))
@@ -224,7 +224,7 @@ private theorem classical_shift_trace (t : K) (mu : Index m n → K) (k : Nat) :
   · rfl
   · exact (shift_neg _ _).symm
 
-private theorem member_descending (f : Nat → 𝒮) {d k : Nat} (h : d≤k) :
+theorem member_descending (f : Nat → 𝒮) {d k : Nat} (h : d≤k) :
     f d ∈ descending f k := by
   induction k with
   | zero =>

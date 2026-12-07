@@ -49,6 +49,19 @@ def modeBracket : Mode m n → Mode m n → Expr K (Mode m n)
   | some (a,r), none => .neg (.mul (.scalar (Int.cast (-r))) (state a (r-1)))
   | some a, some b => renameExpr some ((CriticalAffineVacuum.relations K m n).bracket a b)
 
+theorem evaluate_base_bracket {R : Type} [Ring R]
+    (c : K → R) (g : Mode m n → R) (a b : CriticalAffineVacuum.Mode m n) :
+    evaluate c g (modeBracket (some a) (some b)) =
+      evaluate c (fun i => g (some i)) ((CriticalAffineVacuum.relations K m n).bracket a b) := by
+  change evaluate c g (renameExpr some ((CriticalAffineVacuum.relations K m n).bracket a b)) = _
+  generalize (CriticalAffineVacuum.relations K m n).bracket a b = e
+  induction e with
+  | scalar _ => rfl
+  | generator _ => rfl
+  | add _ _ h₁ h₂ => simp only [renameExpr, evaluate, h₁, h₂]
+  | mul _ _ h₁ h₂ => simp only [renameExpr, evaluate, h₁, h₂]
+  | neg _ h => simp only [renameExpr, evaluate, h]
+
 def relations (K : Type) [CommRing K] (m n : Nat) : Presentation K (Mode m n) :=
   ⟨parity, modeBracket⟩
 
