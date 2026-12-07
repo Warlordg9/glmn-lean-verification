@@ -1,0 +1,42 @@
+name = "glmn-research"
+version = "0.1.0"
+defaultTargets = ["GlmnResearch"]
+
+[[lean_lib]]
+name = "GlmnResearch"
+srcDir = "lean"
+roots = [
+  "ArgumentShift",
+  "RankThree",
+  "RankThreeSigns",
+  "GeneralRank",
+  "RankFourMinors",
+  "PolynomialEquality",
+  "MatrixSuperalgebra",
+  "TensorPresentation",
+  "PBWSpanning",
+  "ClassicalCentralizer",
+  "SpectralCoefficients",
+  "SpectralLifting",
+  "SignPairing",
+  "SaturatedImage",
+  "DegenerateFiber",
+  "QuantumDefect",
+  "FilteredCentralizer",
+  "MatrixPBWSpanning",
+  "PBWAmbiguities",
+  "SuperMonomials",
+  "BerezinianReduction",
+  "FormalMatrixInverse",
+  "SquareZeroDeterminant",
+  "SpectralBezoutian",
+  "PlanarPairing",
+  "PlanarSpecialization",
+  "SuperTensorTrace",
+  "CanonicalTensor",
+  "SymmetricPBWBasis",
+  "OddFiltration",
+  "PBWTensorCoefficient",
+  "SymmetricCartan",
+  "EnvelopingParity",
+]
