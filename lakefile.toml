@@ -187,4 +187,7 @@ roots = [
   "QuantumKernelCommutativity",
   "SymmetricOrdinaryTranspose",
   "SugawaraCoefficientEvaluation",
+  "SeriesCoefficientCommutation",
+  "SugawaraTraceCommutation",
+  "TranslatedSugawaraSingularity",
 ]
