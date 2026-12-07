@@ -48,17 +48,25 @@ $$
 
 ## Проверка в Lean 4
 
-Чистая сборка содержит **33 модуля и 222 результата аудита зависимостей**. Для напечатанных утверждений встречаются только стандартные аксиомы Lean `propext`, `Classical.choice` и `Quot.sound`. Каждый аудит относится к конкретному утверждению со всеми его явными гипотезами. Например, ранговый факт для неприведённых плоских алгебр по Хайману входит в письменное доказательство. [Протокол чистой сборки](build.log)
+Чистая сборка содержит **50 модулей и 326 результатов аудита зависимостей**. Для напечатанных утверждений встречаются только стандартные аксиомы Lean `propext`, `Classical.choice` и `Quot.sound`. Каждый аудит относится к утверждению со всеми его явными гипотезами. [Протокол чистой сборки](build.log)
+
+### Теорема ПБВ
+
+Для всех $m,n$ над полем характеристики нуль проверены существование и единственность коэффициентов разложения по упорядоченным мономам в $S$ и $U$. При нечётных образующих показатели равны нулю или единице. Установлено соответствие между $F_d U/F_{d-1}U$ и $S^d(\mathfrak g)$ для каждого $d$, совместимое со сложением, скалярным умножением и произведениями между степенями. [Эти утверждения в Lean](lean/MatrixPBWTheorem.lean)
+
+Доказательство независимости в $U$ использует координаты матричной квазипроизводной $D_0$. Координата, соответствующая букве $a$, в старшей степени суммирует удаления $a$ из слова со знаками Кошуля. Точная рекурсия для $D_0$ содержит ещё слагаемое, лежащее на одну степень ниже этой суммы. После $d$ квазидифференцирований и аугментации все поправки уходят. На упорядоченных словах длины $d$ итоговое спаривание диагонально. Коэффициент на диагонали равен произведению факториалов кратностей букв, поэтому в характеристике нуль он обратим. Выбор слова максимальной длины в конечном соотношении отделяет его коэффициент. [Квазипроизводная](lean/EnvelopingDifferentials.lean) · [Знаковое удаление букв](lean/PBWDeletion.lean) · [Независимость в $U$](lean/EnvelopingPBWBasis.lean)
+
+### Карта зависимостей основной теоремы
 
 | Часть доказательства | Что проверяет Lean | Что остаётся формализовать |
 | --- | --- | --- |
-| Матричная супералгебра и ПБВ | Суперскобка и тождество Якоби для матричных единиц, конструкции $S$ и $U$ по образующим и соотношениям, порождение упорядоченными словами в фильтрации и независимость этих слов в $S$. Проверены локальные перестановки и формулы верхнего коэффициента в тензорном подходе. [MatrixSuperalgebra](lean/MatrixSuperalgebra.lean), [TensorPresentation](lean/TensorPresentation.lean), [SymmetricPBWBasis](lean/SymmetricPBWBasis.lean), [PBWAmbiguities](lean/PBWAmbiguities.lean), [PBWTensorCoefficient](lean/PBWTensorCoefficient.lean) | Независимость упорядоченных слов в $U$ и отождествление $\operatorname{gr}U$ с $S$. |
-| Классическая и спектральная алгебра | Нильпотентность нечётного идеала, диагональное действие, гессенбергова интерполяция и рекурсия нуль-векторов, формальный подъём решения Паде при обратимой постоянной матрице и тождество для спектрального спаривания. [OddFiltration](lean/OddFiltration.lean), [SymmetricCartan](lean/SymmetricCartan.lean), [ClassicalCentralizer](lean/ClassicalCentralizer.lean), [SpectralCoefficients](lean/SpectralCoefficients.lean), [SpectralLifting](lean/SpectralLifting.lean), [SpectralBezoutian](lean/SpectralBezoutian.lean) | Полная пуассонова скобка на конкретной $S$, трансверсальность гамильтоновых полей и отождествление вычислений с пучками и их определителями. |
+| Матричная супералгебра и ПБВ | Суперскобка, тождество Якоби, базисы $S$ и $U$, градуированное соответствие и формула $[F_dU,F_eU]_{\mathrm s}\subset F_{d+e-1}U$ для однородных по чётности элементов. Суперкоммутатор спускается на градуированные компоненты с понижением степени на единицу и не зависит от представителей. [MatrixSuperalgebra](lean/MatrixSuperalgebra.lean), [MatrixPBWTheorem](lean/MatrixPBWTheorem.lean), [PBWPoissonBracket](lean/PBWPoissonBracket.lean) | Согласование индуцированной скобки с гамильтоновым действием на $S$. |
+| Классическая и спектральная алгебра | Нильпотентность нечётного идеала, гамильтоновы производные матричных единиц, парных квадратичных элементов и $G_i$ на конкретной $S$. Гессенбергова интерполяция, рекурсия нуль-векторов, формальный подъём решения Паде и тождество для спектрального спаривания проверены на уровне коэффициентов. [OddFiltration](lean/OddFiltration.lean), [SymmetricHamiltonian](lean/SymmetricHamiltonian.lean), [SpectralCoefficients](lean/SpectralCoefficients.lean), [SpectralLifting](lean/SpectralLifting.lean), [SpectralBezoutian](lean/SpectralBezoutian.lean) | Полная пуассонова скобка на $S$, трансверсальность гамильтоновых полей и отождествление вычислений с ограничением на сечение Хессенберга. |
 | Березиниан | Формальное блочное сопряжение, обращение матричных рядов, устранение знаменателей и усечение полиномиальной части лорановского ряда. [BerezinianReduction](lean/BerezinianReduction.lean), [FormalMatrixInverse](lean/FormalMatrixInverse.lean), [SquareZeroDeterminant](lean/SquareZeroDeterminant.lean) | Тождества березиниана и их применение на конкретной спектральной матрице. |
-| Плоские алгебры и насыщенность | Знаковое спаривание в расщеплённой модели, перенос ненулевого минора из специального волокна, знаковые усреднения, насыщенность при наличии сертификата миноров и вырожденный пример $2\mid2$. [PlanarPairing](lean/PlanarPairing.lean), [PlanarSpecialization](lean/PlanarSpecialization.lean), [SignPairing](lean/SignPairing.lean), [SaturatedImage](lean/SaturatedImage.lean), [DegenerateFiber](lean/DegenerateFiber.lean) | Ранг знакового спаривания в неприведённых волокнах и локально-глобальный переход для семейства спектральных алгебр. |
-| Квантовая конструкция | Правило Лейбница с дефектом, взвешенный суперслед, тождество инвариантности $E_0$, построение контрагредиентной подстановки $\Theta_-$ и сравнение по фильтрации при заданных символах. [QuantumDefect](lean/QuantumDefect.lean), [SuperTensorTrace](lean/SuperTensorTrace.lean), [CanonicalTensor](lean/CanonicalTensor.lean), [EnvelopingParity](lean/EnvelopingParity.lean), [FilteredCentralizer](lean/FilteredCentralizer.lean) | Соединение двух тензорных копий в полном вычислении на центре, центральность коэффициентов Сугавары и подстановка в сравнение по ПБВ. |
+| Плоские алгебры и насыщенность | Знаковое спаривание в расщеплённой модели, перенос ненулевого минора, знаковые усреднения, насыщенность при наличии сертификата миноров и вырожденный пример $2\mid2$. Для однородной пары степеней $(2,n)$ проверена нормировка уравнений замены координат над коммутативными кольцами, в том числе с нильпотентами. [PlanarPairing](lean/PlanarPairing.lean), [PlanarSpecialization](lean/PlanarSpecialization.lean), [SaturatedImage](lean/SaturatedImage.lean), [DegenerateFiber](lean/DegenerateFiber.lean), [QuadraticPlanarContraction](lean/QuadraticPlanarContraction.lean) | Ранг знакового спаривания Хаймана в неприведённых волокнах и локально-глобальный переход для семейства спектральных алгебр. |
+| Квантовая конструкция | Подстановка $\Theta_-$, правило Лейбница с дефектом, взвешенный суперслед, тождество инвариантности $E_0$, понижение фильтрации оператором $D_\mu$, скалярность $D_\mu(T_i)$ и равенство символов $\sigma_2(T_i)=s_iG_i$. [QuantumDefect](lean/QuantumDefect.lean), [CanonicalTensor](lean/CanonicalTensor.lean), [QuadraticShiftSymbols](lean/QuadraticShiftSymbols.lean), [FilteredCentralizer](lean/FilteredCentralizer.lean) | Вычисление с двумя матричными копиями на центре, центральность коэффициентов Сугавары и применение сравнения по ПБВ к конкретным подалгебрам. |
 
-Модуль [PolynomialEquality](lean/PolynomialEquality.lean) проверяет общие шаги насыщенности и подъёма по нильпотентной фильтрации. Для сквозного доказательства эти леммы ещё предстоит применить ко всем конкретным объектам теоремы.
+[PolynomialEquality](lean/PolynomialEquality.lean) проверяет общие шаги насыщенности и подъёма по нильпотентной фильтрации. Сквозная верификация равенства централизаторов требует их применения к конкретному семейству.
 
 ## Воспроизведение
 
@@ -69,11 +77,12 @@ $$
 ```bash
 lean --version
 lake build
+lake env lean lean/MatrixPBWTheorem.lean
+lake env lean lean/QuadraticShiftSymbols.lean
 lake env lean lean/PolynomialEquality.lean
-lake env lean lean/DegenerateFiber.lean
 ```
 
-При чистой сборке вывод команд `#print axioms` включается в журнал. Его также можно посмотреть для выбранного файла при вызове `lake env lean`.
+Для ключевых модулей ПБВ, индуцированной скобки и квадратичных символов декларации повторно проверены командой `lake env leanchecker MatrixPBWTheorem PBWPoissonBracket QuadraticShiftSymbols`. При чистой сборке вывод команд `#print axioms` включается в журнал. Его также можно посмотреть для выбранного файла при вызове `lake env lean`.
 
 ### Точные расчёты
 

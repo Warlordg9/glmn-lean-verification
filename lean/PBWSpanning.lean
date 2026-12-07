@@ -29,7 +29,7 @@ theorem admissible_trans (index : I → Nat) (odd : I → Bool) {x y z : I}
     · exact Or.inl hxy
   · exact hyz
 
-private theorem adjacent_obstruction (index : I → Nat) (odd : I → Bool)
+theorem adjacent_obstruction (index : I → Nat) (odd : I → Bool)
     (word : List I) (h : ¬ Ordered index odd word) :
     ∃ pre x y post, word = pre ++ x :: y :: post ∧ ¬ admissible index odd x y := by
   induction word with

@@ -1,10 +1,12 @@
-info: glmn-research: no previous manifest, creating one from scratch
-info: toolchain not updated; already up-to-date
-ℹ [2/35] Built ArgumentShift (1.5s)
-info: lean/ArgumentShift.lean:105:0: 'ArgumentShift.pencil_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/ArgumentShift.lean:106:0: 'ArgumentShift.iterates_mem_centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/ArgumentShift.lean:107:0: 'ArgumentShift.inclusion_of_leading_lifts' depends on axioms: [propext, Quot.sound]
-ℹ [3/35] Built PBWSpanning (1.8s)
+ℹ [2/52] Built PolynomialEquality (1.6s)
+info: lean/PolynomialEquality.lean:113:0: 'PolynomialEquality.faithful_from_sign_pairing' depends on axioms: [propext]
+info: lean/PolynomialEquality.lean:114:0: 'PolynomialEquality.joint_weight_entry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PolynomialEquality.lean:115:0: 'PolynomialEquality.membership_of_generic_membership' does not depend on any axioms
+info: lean/PolynomialEquality.lean:116:0: 'PolynomialEquality.equality_from_nilpotent_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/52] Built RankThree (1.7s)
+info: lean/RankThree.lean:64:0: 'RankThree.zero_weight_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/RankThree.lean:65:0: 'RankThree.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/52] Built PBWSpanning (1.8s)
 info: lean/PBWSpanning.lean:315:0: 'PBWSpanning.inversions_adjacent' depends on axioms: [propext, Quot.sound]
 info: lean/PBWSpanning.lean:316:0: '_private.PBWSpanning.0.PBWSpanning.context_linearValue' depends on axioms: [propext]
 info: lean/PBWSpanning.lean:317:0: 'PBWSpanning.ordered_words_span' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,12 +14,7 @@ info: lean/PBWSpanning.lean:319:0: 'PBWSpanning.odd_square_from_signed_relation'
 info: lean/PBWSpanning.lean:320:0: 'PBWSpanning.odd_square_zero_from_signed_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/PBWSpanning.lean:322:0: 'PBWSpanning.InOrderedSpan.mono' does not depend on any axioms
 info: lean/PBWSpanning.lean:323:0: 'PBWSpanning.ordered_span_mul' depends on axioms: [propext, Quot.sound]
-ℹ [4/35] Built PolynomialEquality (1.9s)
-info: lean/PolynomialEquality.lean:113:0: 'PolynomialEquality.faithful_from_sign_pairing' depends on axioms: [propext]
-info: lean/PolynomialEquality.lean:114:0: 'PolynomialEquality.joint_weight_entry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PolynomialEquality.lean:115:0: 'PolynomialEquality.membership_of_generic_membership' does not depend on any axioms
-info: lean/PolynomialEquality.lean:116:0: 'PolynomialEquality.equality_from_nilpotent_filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [5/35] Built MatrixSuperalgebra (1.9s)
+ℹ [5/52] Built MatrixSuperalgebra (1.9s)
 info: lean/MatrixSuperalgebra.lean:288:0: 'MatrixSuperalgebra.mMul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/MatrixSuperalgebra.lean:289:0: 'MatrixSuperalgebra.super_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/MatrixSuperalgebra.lean:290:0: 'MatrixSuperalgebra.homogeneous_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,7 +26,11 @@ info: lean/MatrixSuperalgebra.lean:296:0: 'MatrixSuperalgebra.matrix_unit_super_
 info: lean/MatrixSuperalgebra.lean:298:0: 'MatrixSuperalgebra.matrix_unit_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/MatrixSuperalgebra.lean:299:0: 'MatrixSuperalgebra.bracket_mAdd_left' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/MatrixSuperalgebra.lean:300:0: 'MatrixSuperalgebra.bracket_mAdd_right' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6/35] Built GeneralRank (1.0s)
+ℹ [6/52] Built ArgumentShift (2.1s)
+info: lean/ArgumentShift.lean:105:0: 'ArgumentShift.pencil_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ArgumentShift.lean:106:0: 'ArgumentShift.iterates_mem_centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ArgumentShift.lean:107:0: 'ArgumentShift.inclusion_of_leading_lifts' depends on axioms: [propext, Quot.sound]
+ℹ [7/52] Built GeneralRank (2.1s)
 info: lean/GeneralRank.lean:417:0: 'GeneralRank.all_weights_zero_iff_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/GeneralRank.lean:418:0: 'GeneralRank.balanced_sign_eq_one' depends on axioms: [propext, Quot.sound]
 info: lean/GeneralRank.lean:419:0: 'GeneralRank.leading_coefficient_excludes_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -40,26 +41,23 @@ info: lean/GeneralRank.lean:423:0: 'GeneralRank.coefficients_of_linear_recursion
 info: lean/GeneralRank.lean:424:0: 'GeneralRank.triangle_is_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/GeneralRank.lean:425:0: 'GeneralRank.tetrahedron_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/GeneralRank.lean:426:0: 'GeneralRank.cubic_coefficients_determined_by_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7/35] Built RankThree (2.4s)
-info: lean/RankThree.lean:64:0: 'RankThree.zero_weight_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/RankThree.lean:65:0: 'RankThree.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8/35] Built SpectralCoefficients (2.5s)
+ℹ [8/52] Built SpectralCoefficients (3.1s)
 info: lean/SpectralCoefficients.lean:454:0: 'SpectralCoefficients.minimal_hessenberg_path' depends on axioms: [propext, Quot.sound]
 info: lean/SpectralCoefficients.lean:455:0: 'SpectralCoefficients.interval_evaluations_unique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralCoefficients.lean:456:0: 'SpectralCoefficients.pade_homogeneous_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralCoefficients.lean:457:0: 'SpectralCoefficients.coefficients_vanish_from_transverse_equations' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [9/35] Built SaturatedImage (1.7s)
+ℹ [9/52] Built SaturatedImage (1.9s)
 info: lean/SaturatedImage.lean:184:0: 'SaturatedImage.applyMatrix_mulMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SaturatedImage.lean:185:0: 'SaturatedImage.Minor.numerator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SaturatedImage.lean:186:0: 'SaturatedImage.Minor.retraction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SaturatedImage.lean:187:0: 'SaturatedImage.Minor.saturated_image' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10/35] Built FilteredCentralizer (1.7s)
+ℹ [10/52] Built FilteredCentralizer (1.6s)
 info: lean/FilteredCentralizer.lean:69:0: 'FilteredCentralizer.centralizes_sub' depends on axioms: [propext, Quot.sound]
 info: lean/FilteredCentralizer.lean:70:0: 'FilteredCentralizer.eq_of_symbol_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/FilteredCentralizer.lean:71:0: 'FilteredCentralizer.maximal_of_eq_commutant' does not depend on any axioms
-ℹ [11/35] Built SignPairing (2.9s)
+ℹ [11/52] Built SignPairing (2.4s)
 info: lean/SignPairing.lean:377:0: 'SignPairing.SignedAction.average_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SignPairing.lean:378:0: 'SignPairing.SignedAction.product_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SignPairing.lean:379:0: 'SignPairing.SignedAction.signed_product_span' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,12 +66,12 @@ info: lean/SignPairing.lean:381:0: 'SignPairing.SignedAction.lift_to_signed_comp
 info: lean/SignPairing.lean:382:0: 'SignPairing.SignedAction.respects_sign_of_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SignPairing.lean:383:0: 'SignPairing.SignedAction.faithful_on_first_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SignPairing.lean:384:0: 'SignPairing.SignedAction.faithful_from_full_average' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [12/35] Built PBWAmbiguities (2.0s)
+ℹ [12/52] Built PBWAmbiguities (2.3s)
 info: lean/PBWAmbiguities.lean:74:0: 'PBWAmbiguities.triple_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/PBWAmbiguities.lean:75:0: 'PBWAmbiguities.triple_from_short_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/PBWAmbiguities.lean:76:0: 'PBWAmbiguities.left_repeat_resolves' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/PBWAmbiguities.lean:77:0: 'PBWAmbiguities.right_repeat_resolves' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [13/35] Built QuantumDefect (3.1s)
+ℹ [13/52] Built QuantumDefect (3.0s)
 info: lean/QuantumDefect.lean:421:0: 'QuantumDefect.diff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/QuantumDefect.lean:422:0: 'QuantumDefect.diff_generator_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/QuantumDefect.lean:423:0: 'QuantumDefect.seed_quadratic_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -85,11 +83,18 @@ info: lean/QuantumDefect.lean:428:0: 'QuantumDefect.diagonal_weight_commutes_wit
 info: lean/QuantumDefect.lean:429:0: 'QuantumDefect.directional_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/QuantumDefect.lean:430:0: 'QuantumDefect.directional_defect_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/QuantumDefect.lean:431:0: 'QuantumDefect.iterates_centralize' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [14/35] Built SquareZeroDeterminant (2.3s)
+ℹ [14/52] Built PlanarSpecialization (1.5s)
+info: lean/PlanarSpecialization.lean:217:0: 'PlanarSpecialization.evaluate_sub_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarSpecialization.lean:218:0: 'PlanarSpecialization.evaluate_determinantExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarSpecialization.lean:219:0: 'PlanarSpecialization.evaluate_zero_of_many_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarSpecialization.lean:220:0: 'PlanarSpecialization.minor_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarSpecialization.lean:221:0: 'PlanarSpecialization.rank_bound_of_contracted_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarSpecialization.lean:222:0: 'PlanarSpecialization.rank_bound_of_contracted_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15/52] Built SquareZeroDeterminant (2.0s)
 info: lean/SquareZeroDeterminant.lean:291:0: 'SquareZeroDeterminant.mem_permutations' depends on axioms: [propext, Quot.sound]
 info: lean/SquareZeroDeterminant.lean:292:0: 'SquareZeroDeterminant.determinant_one_add_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SquareZeroDeterminant.lean:293:0: 'SquareZeroDeterminant.determinant_one_sub_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [15/35] Built RankThreeSigns (6.4s)
+ℹ [16/52] Built RankThreeSigns (6.0s)
 info: lean/RankThreeSigns.lean:198:0: 'RankThreeSigns.bracket_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankThreeSigns.lean:199:0: 'RankThreeSigns.supertrace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankThreeSigns.lean:200:0: 'RankThreeSigns.supertrace_three' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,14 +103,26 @@ info: lean/RankThreeSigns.lean:202:0: 'RankThreeSigns.nilpotent_products' depend
 info: lean/RankThreeSigns.lean:203:0: 'RankThreeSigns.jordan_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankThreeSigns.lean:204:0: 'RankThreeSigns.jordan_products' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankThreeSigns.lean:205:0: 'RankThreeSigns.jordan_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [16/35] Built SpectralBezoutian (2.9s)
+ℹ [17/52] Built SpectralBezoutian (3.4s)
 info: lean/SpectralBezoutian.lean:292:0: 'SpectralBezoutian.null_vectors_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralBezoutian.lean:293:0: 'SpectralBezoutian.frozen_kernel_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralBezoutian.lean:294:0: 'SpectralBezoutian.frozen_kernel_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralBezoutian.lean:295:0: 'SpectralBezoutian.Bivariate.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralBezoutian.lean:296:0: 'SpectralBezoutian.continuant_null_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SpectralBezoutian.lean:297:0: 'SpectralBezoutian.continuant_normalized_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [17/35] Built SuperMonomials (4.3s)
+ℹ [18/52] Built PlanarPairing (3.7s)
+info: lean/PlanarPairing.lean:395:0: 'PlanarPairing.mem_permutationWords_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:396:0: 'PlanarPairing.nodup_permutationWords' depends on axioms: [propext, Quot.sound]
+info: lean/PlanarPairing.lean:397:0: 'PlanarPairing.length_permutationWords' depends on axioms: [propext, Quot.sound]
+info: lean/PlanarPairing.lean:398:0: 'PlanarPairing.orderings_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:399:0: 'PlanarPairing.orderings_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:400:0: 'PlanarPairing.expansion_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:401:0: 'PlanarPairing.pure_tensors_restrict_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:402:0: 'PlanarPairing.pairing_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:403:0: 'PlanarPairing.pairing_dual_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:404:0: 'PlanarPairing.wordSign_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PlanarPairing.lean:405:0: 'PlanarPairing.alternatingPairing_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19/52] Built SuperMonomials (4.7s)
 info: lean/SuperMonomials.lean:1084:0: 'SuperMonomials.crossing_cocycle' depends on axioms: [propext, Quot.sound]
 info: lean/SuperMonomials.lean:1085:0: 'SuperMonomials.mul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperMonomials.lean:1086:0: 'SuperMonomials.product_zero_of_common_odd' depends on axioms: [propext, Quot.sound]
@@ -126,31 +143,23 @@ info: lean/SuperMonomials.lean:1104:0: 'SuperMonomials.scalar_poly_neg' depends 
 info: lean/SuperMonomials.lean:1106:0: 'SuperMonomials.generator_polynomial_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperMonomials.lean:1108:0: 'SuperMonomials.ordered_word_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperMonomials.lean:1109:0: 'SuperMonomials.ordered_words_eq_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [18/35] Built PlanarSpecialization (3.1s)
-info: lean/PlanarSpecialization.lean:217:0: 'PlanarSpecialization.evaluate_sub_at' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarSpecialization.lean:218:0: 'PlanarSpecialization.evaluate_determinantExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarSpecialization.lean:219:0: 'PlanarSpecialization.evaluate_zero_of_many_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarSpecialization.lean:220:0: 'PlanarSpecialization.minor_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarSpecialization.lean:221:0: 'PlanarSpecialization.rank_bound_of_contracted_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarSpecialization.lean:222:0: 'PlanarSpecialization.rank_bound_of_contracted_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [19/35] Built PlanarPairing (3.7s)
-info: lean/PlanarPairing.lean:395:0: 'PlanarPairing.mem_permutationWords_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:396:0: 'PlanarPairing.nodup_permutationWords' depends on axioms: [propext, Quot.sound]
-info: lean/PlanarPairing.lean:397:0: 'PlanarPairing.length_permutationWords' depends on axioms: [propext, Quot.sound]
-info: lean/PlanarPairing.lean:398:0: 'PlanarPairing.orderings_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:399:0: 'PlanarPairing.orderings_length' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:400:0: 'PlanarPairing.expansion_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:401:0: 'PlanarPairing.pure_tensors_restrict_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:402:0: 'PlanarPairing.pairing_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:403:0: 'PlanarPairing.pairing_dual_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:404:0: 'PlanarPairing.wordSign_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PlanarPairing.lean:405:0: 'PlanarPairing.alternatingPairing_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [20/35] Built BerezinianReduction (3.7s)
-info: lean/BerezinianReduction.lean:350:0: 'BerezinianReduction.correct_sylvester_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/BerezinianReduction.lean:351:0: 'BerezinianReduction.formal_block_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/BerezinianReduction.lean:352:0: 'BerezinianReduction.berezinian_cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/BerezinianReduction.lean:353:0: 'BerezinianReduction.Tail.truncated_ber_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [21/35] Built RankFourMinors (9.0s)
+ℹ [20/52] Built PBWSeparation (3.1s)
+info: lean/PBWSeparation.lean:115:0: 'PBWSeparation.read_combination' does not depend on any axioms
+info: lean/PBWSeparation.lean:116:0: 'PBWSeparation.ordered_words_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [21/52] Built QuadraticPlanarContraction (3.0s)
+info: lean/QuadraticPlanarContraction.lean:272:0: 'QuadraticPlanarContraction.binomial_with_mixed_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:273:0: 'QuadraticPlanarContraction.pure_powers_mod_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:274:0: 'QuadraticPlanarContraction.normalize_binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:275:0: 'QuadraticPlanarContraction.inverse_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:276:0: 'QuadraticPlanarContraction.forward_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:277:0: 'QuadraticPlanarContraction.contraction_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:278:0: 'QuadraticPlanarContraction.contraction_binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:279:0: 'QuadraticPlanarContraction.mixed_sum_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:280:0: 'QuadraticPlanarContraction.rectangle_at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:281:0: 'QuadraticPlanarContraction.inverse_forwardSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:282:0: 'QuadraticPlanarContraction.forward_inverseSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticPlanarContraction.lean:283:0: 'QuadraticPlanarContraction.forward_natural' depends on axioms: [propext]
+ℹ [22/52] Built RankFourMinors (9.4s)
 info: lean/RankFourMinors.lean:103:0: 'RankFourMinors.degree2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankFourMinors.lean:104:0: 'RankFourMinors.degree3' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankFourMinors.lean:105:0: 'RankFourMinors.degree4' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,11 +169,24 @@ info: lean/RankFourMinors.lean:108:0: 'RankFourMinors.degree7' depends on axioms
 info: lean/RankFourMinors.lean:109:0: 'RankFourMinors.degree8' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankFourMinors.lean:110:0: 'RankFourMinors.degree6Alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/RankFourMinors.lean:111:0: 'RankFourMinors.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [22/35] Built TensorPresentation (4.1s)
+ℹ [23/52] Built BerezinianReduction (2.9s)
+info: lean/BerezinianReduction.lean:350:0: 'BerezinianReduction.correct_sylvester_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/BerezinianReduction.lean:351:0: 'BerezinianReduction.formal_block_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/BerezinianReduction.lean:352:0: 'BerezinianReduction.berezinian_cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/BerezinianReduction.lean:353:0: 'BerezinianReduction.Tail.truncated_ber_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [24/52] Built PBWDeletion (3.3s)
+info: lean/PBWDeletion.lean:317:0: 'PBWDeletion.deletion_support' depends on axioms: [propext, Quot.sound]
+info: lean/PBWDeletion.lean:318:0: 'PBWDeletion.pairing_zero_of_length_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWDeletion.lean:319:0: 'PBWDeletion.pairing_zero_of_ordered_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWDeletion.lean:320:0: 'PBWDeletion.pairing_diagonal' depends on axioms: [propext, Quot.sound]
+info: lean/PBWDeletion.lean:321:0: 'PBWDeletion.pairing_diagonal_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWDeletion.lean:323:0: 'PBWDeletion.pairing_diagonal_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWDeletion.lean:324:0: 'PBWDeletion.pair_combination_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [25/52] Built TensorPresentation (3.6s)
 info: lean/TensorPresentation.lean:311:0: 'TensorPresentation.defining_relation' depends on axioms: [propext, Quot.sound]
 info: lean/TensorPresentation.lean:312:0: 'TensorPresentation.evaluate_respects' depends on axioms: [propext, Quot.sound]
 info: lean/TensorPresentation.lean:313:0: 'TensorPresentation.realize_unique' depends on axioms: [propext, Quot.sound]
-ℹ [23/35] Built SuperTensorTrace (3.1s)
+ℹ [26/52] Built SuperTensorTrace (3.1s)
 info: lean/SuperTensorTrace.lean:585:0: 'SuperTensorTrace.untwist_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperTensorTrace.lean:586:0: 'SuperTensorTrace.tensorProduct_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperTensorTrace.lean:587:0: 'SuperTensorTrace.trace_even_matrix_unit_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -176,18 +198,11 @@ info: lean/SuperTensorTrace.lean:592:0: 'SuperTensorTrace.weightedTrace_right_em
 info: lean/SuperTensorTrace.lean:593:0: 'SuperTensorTrace.supertranspose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperTensorTrace.lean:594:0: 'SuperTensorTrace.contragredient_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SuperTensorTrace.lean:595:0: 'SuperTensorTrace.independent_slot_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [24/35] Built PBWTensorCoefficient (2.5s)
-info: lean/PBWTensorCoefficient.lean:465:0: 'PBWTensorCoefficient.projected_short_assignment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PBWTensorCoefficient.lean:466:0: 'PBWTensorCoefficient.top_surjective_is_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PBWTensorCoefficient.lean:467:0: 'PBWTensorCoefficient.sorted_words_agree_of_matching_permutation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-info: lean/PBWTensorCoefficient.lean:468:0: 'PBWTensorCoefficient.koszul_sign_of_word_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PBWTensorCoefficient.lean:469:0: 'PBWTensorCoefficient.top_coefficient_eq_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PBWTensorCoefficient.lean:470:0: 'PBWTensorCoefficient.top_coefficient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PBWTensorCoefficient.lean:471:0: 'PBWTensorCoefficient.top_coefficient_eq_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/PBWTensorCoefficient.lean:472:0: 'PBWTensorCoefficient.top_coefficient_eq_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [25/35] Built ClassicalCentralizer (3.7s)
+ℹ [27/52] Built SpectralLifting (3.9s)
+info: lean/SpectralLifting.lean:431:0: 'SpectralLifting.series_system_has_unique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SpectralLifting.lean:432:0: 'SpectralLifting.normalized_pade_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SpectralLifting.lean:433:0: 'SpectralLifting.pade_cross_equation_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [28/52] Built ClassicalCentralizer (4.1s)
 info: lean/ClassicalCentralizer.lean:418:0: 'ClassicalCentralizer.supertranspose_bracketCoeff' depends on axioms: [propext]
 info: lean/ClassicalCentralizer.lean:419:0: 'ClassicalCentralizer.diagonal_bracketCoeff' depends on axioms: [propext]
 info: lean/ClassicalCentralizer.lean:420:0: 'ClassicalCentralizer.diagonal_pair_leibniz_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -203,20 +218,31 @@ info: lean/ClassicalCentralizer.lean:429:0: 'ClassicalCentralizer.even_odd_count
 info: lean/ClassicalCentralizer.lean:430:0: 'ClassicalCentralizer.leading_hamiltonians_eq_zero_cartan_and_parity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [26/35] Built SpectralLifting (4.1s)
-info: lean/SpectralLifting.lean:431:0: 'SpectralLifting.series_system_has_unique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/SpectralLifting.lean:432:0: 'SpectralLifting.normalized_pade_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/SpectralLifting.lean:433:0: 'SpectralLifting.pade_cross_equation_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [27/35] Built FormalMatrixInverse (2.0s)
+ℹ [29/52] Built PBWTensorCoefficient (3.3s)
+info: lean/PBWTensorCoefficient.lean:465:0: 'PBWTensorCoefficient.projected_short_assignment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWTensorCoefficient.lean:466:0: 'PBWTensorCoefficient.top_surjective_is_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWTensorCoefficient.lean:467:0: 'PBWTensorCoefficient.sorted_words_agree_of_matching_permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: lean/PBWTensorCoefficient.lean:468:0: 'PBWTensorCoefficient.koszul_sign_of_word_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWTensorCoefficient.lean:469:0: 'PBWTensorCoefficient.top_coefficient_eq_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWTensorCoefficient.lean:470:0: 'PBWTensorCoefficient.top_coefficient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWTensorCoefficient.lean:471:0: 'PBWTensorCoefficient.top_coefficient_eq_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWTensorCoefficient.lean:472:0: 'PBWTensorCoefficient.top_coefficient_eq_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [30/52] Built PBWLeadingDifferential (3.2s)
+info: lean/PBWLeadingDifferential.lean:244:0: 'PBWLeadingDifferential.derivative_word_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWLeadingDifferential.lean:245:0: 'PBWLeadingDifferential.leading_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWLeadingDifferential.lean:246:0: 'PBWLeadingDifferential.leading_pair_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [31/52] Built FormalMatrixInverse (3.3s)
 info: lean/FormalMatrixInverse.lean:373:0: 'FormalMatrixInverse.series_product_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/FormalMatrixInverse.lean:374:0: 'FormalMatrixInverse.normalized_series_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/FormalMatrixInverse.lean:375:0: 'FormalMatrixInverse.formal_block_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [28/35] Built MatrixPBWSpanning (2.0s)
+ℹ [32/52] Built MatrixPBWSpanning (3.1s)
 info: lean/MatrixPBWSpanning.lean:166:0: 'MatrixPBWSpanning.position_injective' depends on axioms: [propext]
 info: lean/MatrixPBWSpanning.lean:167:0: 'MatrixPBWSpanning.word_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/MatrixPBWSpanning.lean:168:0: 'MatrixPBWSpanning.expression_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/MatrixPBWSpanning.lean:169:0: 'MatrixPBWSpanning.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [29/35] Built CanonicalTensor (2.8s)
+ℹ [33/52] Built CanonicalTensor (3.0s)
 info: lean/CanonicalTensor.lean:373:0: 'CanonicalTensor.generator_commutator_eq_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/CanonicalTensor.lean:374:0: 'CanonicalTensor.shifted_generator_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/CanonicalTensor.lean:375:0: 'CanonicalTensor.enveloping_shifted_generator_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -224,24 +250,30 @@ info: lean/CanonicalTensor.lean:376:0: 'CanonicalTensor.shifted_word_commutes' d
 info: lean/CanonicalTensor.lean:377:0: 'CanonicalTensor.shifted_generator_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/CanonicalTensor.lean:378:0: 'CanonicalTensor.enveloping_shifted_generator_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/CanonicalTensor.lean:379:0: 'CanonicalTensor.enveloping_shifted_word_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [30/35] Built SymmetricPBWBasis (1.4s)
+ℹ [34/52] Built SymmetricPBWBasis (2.0s)
 info: lean/SymmetricPBWBasis.lean:168:0: 'SymmetricPBWBasis.model' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SymmetricPBWBasis.lean:169:0: 'SymmetricPBWBasis.realize_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SymmetricPBWBasis.lean:170:0: 'SymmetricPBWBasis.ordered_words_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [31/35] Built OddFiltration (1.5s)
+ℹ [35/52] Built OddFiltration (2.3s)
 info: lean/OddFiltration.lean:249:0: 'OddFiltration.odd_mem_oddRoots' depends on axioms: [propext, Quot.sound]
 info: lean/OddFiltration.lean:250:0: 'OddFiltration.word_zero_of_many_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/OddFiltration.lean:251:0: 'OddFiltration.oddSpan_mul' depends on axioms: [propext, Quot.sound]
 info: lean/OddFiltration.lean:252:0: 'OddFiltration.oddSpan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/OddFiltration.lean:254:0: 'OddFiltration.odd_ideal_least' depends on axioms: [propext, Quot.sound]
 info: lean/OddFiltration.lean:255:0: 'OddFiltration.odd_ideal_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [32/35] Built SymmetricCartan (1.7s)
+ℹ [36/52] Built SymmetricCartan (2.5s)
 info: lean/SymmetricCartan.lean:178:0: 'SymmetricCartan.weightedExpr_respects' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SymmetricCartan.lean:179:0: 'SymmetricCartan.weighted_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SymmetricCartan.lean:180:0: 'SymmetricCartan.weighted_word' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SymmetricCartan.lean:182:0: 'SymmetricCartan.cartan_paired_product_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/SymmetricCartan.lean:183:0: 'SymmetricCartan.cartan_weighted_quadratics_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [33/35] Built EnvelopingParity (1.6s)
+ℹ [37/52] Built PBWFiltration (1.5s)
+info: lean/PBWFiltration.lean:219:0: 'PBWFiltration.span_iff_combination' depends on axioms: [propext, Quot.sound]
+info: lean/PBWFiltration.lean:220:0: 'PBWFiltration.below_iff_combination' depends on axioms: [propext, Quot.sound]
+info: lean/PBWFiltration.lean:221:0: 'PBWFiltration.below_mul_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWFiltration.lean:222:0: 'PBWFiltration.span_mul_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWFiltration.lean:223:0: 'EnvelopingAugmentation.augmentation_word' depends on axioms: [propext, Quot.sound]
+ℹ [38/52] Built EnvelopingParity (2.3s)
 info: lean/EnvelopingParity.lean:511:0: 'EnvelopingParity.parityModel' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/EnvelopingParity.lean:512:0: 'EnvelopingParity.parity_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/EnvelopingParity.lean:513:0: 'EnvelopingParity.untwistAll_product' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -253,7 +285,94 @@ info: lean/EnvelopingParity.lean:518:0: 'EnvelopingParity.canonical_commutes_in_
 info: lean/EnvelopingParity.lean:519:0: 'EnvelopingParity.theta_relation_in_full_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/EnvelopingParity.lean:520:0: 'EnvelopingParity.thetaExpr_respects' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/EnvelopingParity.lean:521:0: 'EnvelopingParity.theta_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [34/35] Built DegenerateFiber (38s)
+ℹ [39/52] Built PBWBasisCoordinates (3.2s)
+info: lean/PBWBasisCoordinates.lean:312:0: 'PBWBasisCoordinates.combination_collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWBasisCoordinates.lean:313:0: 'PBWBasisCoordinates.combination_eq_iff_sumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWBasisCoordinates.lean:314:0: 'PBWBasisCoordinates.below_combination_iff_sumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWBasisCoordinates.lean:315:0: 'PBWBasisCoordinates.coefficient_eq_sumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWBasisCoordinates.lean:316:0: 'PBWBasisCoordinates.coefficient_finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWBasisCoordinates.lean:317:0: 'PBWBasisCoordinates.coefficient_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWBasisCoordinates.lean:318:0: 'PBWBasisCoordinates.below_iff_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [40/52] Built SymmetricHamiltonian (4.1s)
+info: lean/SymmetricHamiltonian.lean:434:0: 'SymmetricHamiltonian.derivationExpr_respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:435:0: 'SymmetricHamiltonian.hamiltonian_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:436:0: 'SymmetricHamiltonian.hamiltonian_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:438:0: 'SymmetricHamiltonian.quadraticHamiltonian_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:439:0: 'SymmetricHamiltonian.weightedQuadraticHamiltonian_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:441:0: 'SymmetricHamiltonian.signedQuadraticHamiltonian_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:442:0: 'SymmetricHamiltonian.signedQuadraticHamiltonian_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:444:0: 'SymmetricHamiltonian.hamiltonian_diagonal_eq_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHamiltonian.lean:445:0: 'SymmetricHamiltonian.shiftedHamiltonian_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [41/52] Built PBWGradedPieces (3.2s)
+info: lean/PBWGradedPieces.lean:144:0: 'PBWGradedPieces.symbol_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWGradedPieces.lean:145:0: 'PBWGradedPieces.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWGradedPieces.lean:146:0: 'PBWGradedPieces.symbol_represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [42/52] Built PBWGradedMultiplication (3.4s)
+info: lean/PBWGradedMultiplication.lean:293:0: 'PBWGradedMultiplication.word_straightens_at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWGradedMultiplication.lean:295:0: 'PBWGradedMultiplication.combination_mul_straightens_at_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [43/52] Built PBWSupercommutator (3.8s)
+info: lean/PBWSupercommutator.lean:417:0: 'PBWSupercommutator.bracket_product_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:418:0: 'PBWSupercommutator.bracket_product_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:419:0: 'PBWSupercommutator.generator_bracket' depends on axioms: [propext, Quot.sound]
+info: lean/PBWSupercommutator.lean:420:0: 'PBWSupercommutator.word_commutator_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:422:0: 'PBWSupercommutator.combination_commutator_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:424:0: 'PBWSupercommutator.homogeneous_span_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:425:0: 'PBWSupercommutator.span_commutator_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:427:0: 'PBWSupercommutator.bracket_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:428:0: 'PBWSupercommutator.bracket_sub_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:429:0: 'PBWSupercommutator.bracket_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:431:0: 'PBWSupercommutator.bracket_superantisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWSupercommutator.lean:432:0: 'PBWSupercommutator.bracket_superJacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [44/52] Built EnvelopingDifferentials (3.9s)
+info: lean/EnvelopingDifferentials.lean:452:0: 'EnvelopingDifferentials.delta_mul_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:453:0: 'EnvelopingDifferentials.coordinate_mul_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:454:0: 'EnvelopingDifferentials.correction_eq_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:455:0: 'EnvelopingDifferentials.coordinate_coeff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:456:0: 'EnvelopingDifferentials.coordinate_word_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:457:0: 'EnvelopingDifferentials.coordinate_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:458:0: 'EnvelopingDifferentials.append_correction_word_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingDifferentials.lean:459:0: 'EnvelopingDifferentials.coordinate_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [45/52] Built PBWGradedComparison (1.2s)
+info: lean/PBWGradedComparison.lean:171:0: 'PBWGradedComparison.pieceMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWGradedComparison.lean:172:0: 'PBWGradedComparison.pieceMap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWGradedComparison.lean:173:0: 'PBWGradedComparison.pieceMap_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWGradedComparison.lean:174:0: 'PBWGradedComparison.pieceMap_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [46/52] Built PBWPoissonBracket (1.2s)
+info: lean/PBWPoissonBracket.lean:174:0: 'PBWPoissonBracket.bracket_respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWPoissonBracket.lean:175:0: 'PBWPoissonBracket.poissonBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWPoissonBracket.lean:176:0: 'PBWPoissonBracket.poissonBracket_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/PBWPoissonBracket.lean:177:0: 'PBWPoissonBracket.forgetParity_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [47/52] Built EnvelopingPBWBasis (1.2s)
+info: lean/EnvelopingPBWBasis.lean:212:0: 'EnvelopingPBWBasis.read_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/EnvelopingPBWBasis.lean:213:0: 'EnvelopingPBWBasis.ordered_words_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [48/52] Built SymmetricHomogeneousPieces (1.1s)
+info: lean/SymmetricHomogeneousPieces.lean:131:0: 'SymmetricHomogeneousPieces.top_eq_iff_combination_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHomogeneousPieces.lean:132:0: 'SymmetricHomogeneousPieces.value_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHomogeneousPieces.lean:133:0: 'SymmetricHomogeneousPieces.value_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHomogeneousPieces.lean:134:0: 'SymmetricHomogeneousPieces.value_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHomogeneousPieces.lean:135:0: 'SymmetricHomogeneousPieces.value_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/SymmetricHomogeneousPieces.lean:136:0: 'SymmetricHomogeneousPieces.value_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [49/52] Built MatrixPBWTheorem (1.1s)
+info: lean/MatrixPBWTheorem.lean:81:0: 'MatrixPBWTheorem.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:82:0: 'MatrixPBWTheorem.ordered_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:83:0: 'MatrixPBWTheorem.gradedSymbol_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:84:0: 'MatrixPBWTheorem.gradedSymbol_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:85:0: 'MatrixPBWTheorem.gradedSymbol_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:86:0: 'MatrixPBWTheorem.gradedSymbol_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:87:0: 'MatrixPBWTheorem.gradedSymbol_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:88:0: 'MatrixPBWTheorem.gradedSymbol_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/MatrixPBWTheorem.lean:89:0: 'MatrixPBWTheorem.gradedSymbol_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [50/52] Built QuadraticShiftSymbols (1.2s)
+info: lean/QuadraticShiftSymbols.lean:321:0: 'QuadraticShiftSymbols.directional_eq_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:322:0: 'QuadraticShiftSymbols.directional_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:323:0: 'QuadraticShiftSymbols.T_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:324:0: 'QuadraticShiftSymbols.G_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:325:0: 'QuadraticShiftSymbols.T_symbol_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:326:0: 'QuadraticShiftSymbols.T_symbol_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:327:0: 'QuadraticShiftSymbols.T_gradedSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:328:0: 'QuadraticShiftSymbols.diagonal_coordinate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/QuadraticShiftSymbols.lean:329:0: 'QuadraticShiftSymbols.directional_T_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [51/52] Built DegenerateFiber (45s)
 info: lean/DegenerateFiber.lean:252:0: 'DegenerateFiber.extra_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/DegenerateFiber.lean:253:0: 'DegenerateFiber.extra_not_in_image' depends on axioms: [propext, Quot.sound]
 info: lean/DegenerateFiber.lean:255:0: 'DegenerateFiber.coordinates_normalForm' depends on axioms: [propext]
@@ -263,4 +382,4 @@ info: lean/DegenerateFiber.lean:259:0: 'DegenerateFiber.symmetricAction_normalFo
 info: lean/DegenerateFiber.lean:260:0: 'DegenerateFiber.linearCombination_normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/DegenerateFiber.lean:261:0: 'DegenerateFiber.constrained_form_is_in_image' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/DegenerateFiber.lean:263:0: 'DegenerateFiber.image_iff_normalForm_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (35 jobs).
+Build completed successfully (52 jobs).
