@@ -201,12 +201,12 @@ def Matched (d : Nat) (u : MatAlgebra K m n true) (s : MatAlgebra K m n false) :
     (∀ t ∈ xs, t.2.val.length = d) ∧ combination false xs = s ∧
     Below true d (u - combination true xs)
 
-private theorem matched_zero (d : Nat) :
+theorem matched_zero (d : Nat) :
     Matched d (0 : MatAlgebra K m n true) 0 :=
   ⟨[], by simp, rfl, by simpa [combination, AddCommGroup.sub_self] using
     (below_zero (K := K) (m := m) (n := n) true d)⟩
 
-private theorem matched_add {d : Nat} {u u' : MatAlgebra K m n true}
+theorem matched_add {d : Nat} {u u' : MatAlgebra K m n true}
     {s s' : MatAlgebra K m n false} (h : Matched d u s) (h' : Matched d u' s') :
     Matched d (u + u') (s + s') := by
   obtain ⟨xs, lengths, hx, hu⟩ := h
@@ -219,7 +219,7 @@ private theorem matched_add {d : Nat} {u u' : MatAlgebra K m n true}
     rw [eq]
     exact below_add true d hu hu'
 
-private theorem matched_scale {d : Nat} {u : MatAlgebra K m n true}
+theorem matched_scale {d : Nat} {u : MatAlgebra K m n true}
     {s : MatAlgebra K m n false} (c : K) (h : Matched d u s) :
     Matched d (coeff c * u) (coeff c * s) := by
   obtain ⟨xs, lengths, hx, hu⟩ := h

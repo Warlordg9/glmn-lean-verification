@@ -17,7 +17,7 @@ section ListSums
 
 variable {K : Type} [Ring K]
 
-private theorem sumAdd {I : Type} (xs : List I) (f g : I → K) :
+theorem sumAdd {I : Type} (xs : List I) (f g : I → K) :
     (xs.map (fun x => f x + g x)).sum = (xs.map f).sum + (xs.map g).sum := by
   induction xs with
   | nil => simp [AddCommMonoid.add_zero]
@@ -25,7 +25,7 @@ private theorem sumAdd {I : Type} (xs : List I) (f g : I → K) :
     simp only [List.map_cons, List.sum_cons, ih]
     grind
 
-private theorem sumNeg {I : Type} (xs : List I) (f : I → K) :
+theorem sumNeg {I : Type} (xs : List I) (f : I → K) :
     (xs.map (fun x => -f x)).sum = -(xs.map f).sum := by
   induction xs with
   | nil =>
@@ -35,19 +35,19 @@ private theorem sumNeg {I : Type} (xs : List I) (f : I → K) :
     simp only [List.map_cons, List.sum_cons, ih]
     grind
 
-private theorem leftSum {I : Type} (xs : List I) (a : K) (f : I → K) :
+theorem leftSum {I : Type} (xs : List I) (a : K) (f : I → K) :
     (xs.map (fun x => a * f x)).sum = a * (xs.map f).sum := by
   induction xs with
   | nil => exact (Semiring.mul_zero a).symm
   | cons x xs ih => simp only [List.map_cons, List.sum_cons, Semiring.left_distrib, ih]
 
-private theorem rightSum {I : Type} (xs : List I) (a : K) (f : I → K) :
+theorem rightSum {I : Type} (xs : List I) (a : K) (f : I → K) :
     (xs.map (fun x => f x * a)).sum = (xs.map f).sum * a := by
   induction xs with
   | nil => exact (Semiring.zero_mul a).symm
   | cons x xs ih => simp only [List.map_cons, List.sum_cons, Semiring.right_distrib, ih]
 
-private theorem sumZeros {I : Type} (xs : List I) :
+theorem sumZeros {I : Type} (xs : List I) :
     (xs.map (fun _ => (0 : K))).sum = 0 := by
   induction xs with
   | nil => rfl
@@ -62,7 +62,7 @@ private theorem sumSwap {I J : Type} (xs : List I) (ys : List J) (f : I → J �
   | cons x xs ih =>
     simp only [List.map_cons, List.sum_cons, ih, sumAdd]
 
-private theorem sumPoint {I : Type} [DecidableEq I] (xs : List I) (x : I)
+theorem sumPoint {I : Type} [DecidableEq I] (xs : List I) (x : I)
     (value : K) (nodup : xs.Nodup) (mem : x ∈ xs) :
     (xs.map (fun k => if k = x then value else 0)).sum = value := by
   induction xs with
@@ -107,7 +107,7 @@ private theorem mMul_add (x y z : Matrix m n K) :
   funext i j
   simp only [mMul, mAdd, Semiring.left_distrib, sumAdd]
 
-private theorem add_mMul (x y z : Matrix m n K) :
+theorem add_mMul (x y z : Matrix m n K) :
     mMul (mAdd x y) z = mAdd (mMul x z) (mMul y z) := by
   funext i j
   simp only [mMul, mAdd, Semiring.right_distrib, sumAdd]
