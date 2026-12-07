@@ -8,32 +8,45 @@
 
 ## Математический результат
 
-Пусть $\mathfrak g=\mathfrak{gl}_{m\mid n}(\mathbb C)$, где $m,n\geq0$ и $m+n\geq1$. Чётный параметр $\mu$ имеет простой спектр на всём $\mathbb C^{m\mid n}$. В однородном собственном базисе пишем $\mu=\operatorname{diag}(\mu_i)$, $s_i=(-1)^{|i|}$ и $E=(s_j E_{ij})$. Классическую алгебру сдвига $\overline{\mathcal A}_\mu\subset S(\mathfrak g)$ порождают коэффициенты по $t$ суперследов $\operatorname{str}(E+t\mu)^p$.
+Пусть $\mathfrak g=\mathfrak{gl}_{m\mid n}(\mathbb C)$, где $m,n\geq0$ и $m+n\geq1$. Чётный параметр $\mu$ имеет простой спектр на всём $\mathbb C^{m\mid n}$. В однородном собственном базисе пишем $\mu=\operatorname{diag}(\mu_i)$, $s_i=(-1)^{|i|}$ и $E=(s_j E_{ij})$.
 
-Квадратичные элементы в $S(\mathfrak g)$ и $U(\mathfrak g)$ задаются формулами
+### Классическая сторона в $S(\mathfrak g)$
+
+В суперкоммутативной симметрической алгебре
 
 $$
 G_i=\sum_{j\ne i}\frac{s_j E_{ij}E_{ji}}{\mu_i-\mu_j},
 \qquad
-T_i=\sum_{j\ne i}\frac{s_i s_j E_{ij}E_{ji}}{\mu_i-\mu_j}.
-$$
-
-В рукописи доказаны равенства
-
-$$
 \overline{\mathcal A}_\mu
-=\operatorname{Cent}_{S(\mathfrak g)}^{\mathrm{Pois}}(G_1,\ldots,G_{m+n}),
+=\operatorname{Cent}_{S(\mathfrak g)}^{\mathrm{Pois}}(G_1,\ldots,G_{m+n}).
 $$
 
+Алгебру $\overline{\mathcal A}_\mu$ порождают коэффициенты по $t$ суперследов $\operatorname{str}(E+t\mu)^p$. Над полиномиальным подъёмом $\widetilde R$ кольца спектральных коэффициентов $R$ она имеет **однородный глобальный базис ранга $2^{mn}$**. Слой нечётной фильтрации степени $2k$ свободен над $R$ ранга $\binom{mn}{k}$. Свободность следует из локальной свободы и теоремы Квиллена–Суслина. В рукописи дано прямое доказательство с однородными подъёмами базиса из начала координат.
+
+### Квантовая сторона в $U(\mathfrak g)$
+
+В обёртывающей алгебре порядок множителей задаёт элементы
+
 $$
-\mathcal A_\mu^D
-=\mathcal A_\mu
-=\operatorname{Cent}_{U(\mathfrak g)}(T_1,\ldots,T_{m+n}),
+T_i=\sum_{j\ne i}\frac{s_i s_j}{\mu_i-\mu_j}\,E_{ij}E_{ji},
 \qquad
-\operatorname{gr}_{\mathrm{PBW}}\mathcal A_\mu=\overline{\mathcal A}_\mu.
+\mathcal A_\mu^D=\mathcal A_\mu=\operatorname{Cent}_{U(\mathfrak g)}(T_1,\ldots,T_{m+n}).
 $$
 
-Здесь $\mathcal A_\mu$ — одноточечная алгебра Годена, а $\mathcal A_\mu^D$ порождена $D_\mu^r z$ при $z\in Z(U(\mathfrak g))$ и $r\geq0$. Таким образом, квадратичные $T_i$ характеризуют всю максимальную коммутативную подалгебру. Классическая алгебра конечна и локально свободна над полиномиальным подъёмом кольца спектральных коэффициентов $R$ ранга $2^{mn}$. Слой нечётной фильтрации степени $2k$ имеет ранг $\binom{mn}{k}$. В квантовой части получен случай простого спектра гипотезы A.7, относящейся к образу полного критического центра при одноточечном вычислении. [Молев, Нёркомб и Рагуси, §A.5](https://arxiv.org/abs/2607.06926)
+Здесь $\mathcal A_\mu$ — одноточечная алгебра Годена, а $\mathcal A_\mu^D$ порождена $D_\mu^r z$ при $z\in Z(U(\mathfrak g))$ и $r\geq0$. Квадратичные $T_i$ характеризуют максимальную коммутативную подалгебру $U$. Сравнение идёт через $\sigma_2(T_i)=s_iG_i$ и $\operatorname{gr}_{\mathrm{PBW}}\mathcal A_\mu=\overline{\mathcal A}_\mu$. Подъём классического базиса по ПБВ даёт свободность $\mathcal A_\mu$ того же ранга над выбранной полиномиальной подалгеброй $R^{\mathrm q}\subset\mathcal A_\mu$. Она удовлетворяет $\operatorname{gr}_{\mathrm{PBW}}R^{\mathrm q}=\widetilde R$.
+
+В случае простого спектра эти равенства дают случай гипотезы A.7 об образе полного критического центра при одноточечном вычислении. [Молев, Нёркомб и Рагуси, §A.5](https://arxiv.org/abs/2607.06926)
+
+### Пример $\mathfrak{gl}_{1\mid1}$
+
+Пусть $a=E_{11}$, $b=E_{22}$, $h=a+b$. В $S$ пишем $w=E_{12}E_{21}$, в $U$ пишем $v=E_{12}E_{21}$. В обоих случаях диагональные образующие дают своё полиномиальное кольцо $\mathbb C[a,b]$.
+
+| Подалгебра | Модульный базис | Соотношение умножения |
+| --- | --- | --- |
+| $\overline{\mathcal A}_\mu\subset S$ | $1,w$ | $w^2=0$ |
+| $\mathcal A_\mu\subset U$ | $1,v$ | $v^2=hv$ |
+
+Lean проверяет соотношения в конкретных алгебрах и коммутаторы $v$ с нечётными матричными единицами. [GlOneOne](lean/GlOneOne.lean)
 
 Регулярные сдвиги с жордановыми блоками и сдвиги с совпадающими собственными значениями выходят за пределы основной теоремы.
 
@@ -48,7 +61,7 @@ $$
 
 ## Проверка в Lean 4
 
-Чистая сборка содержит **50 модулей и 326 результатов аудита зависимостей**. Для напечатанных утверждений встречаются только стандартные аксиомы Lean `propext`, `Classical.choice` и `Quot.sound`. Каждый аудит относится к утверждению со всеми его явными гипотезами. [Протокол чистой сборки](build.log)
+Чистая сборка содержит **51 модулей и 330 результатов аудита зависимостей**. Для напечатанных утверждений встречаются только стандартные аксиомы Lean `propext`, `Classical.choice` и `Quot.sound`. Каждый аудит относится к утверждению со всеми его явными гипотезами. [Протокол чистой сборки](build.log)
 
 ### Теорема ПБВ
 
@@ -63,7 +76,7 @@ $$
 | Матричная супералгебра и ПБВ | Суперскобка, тождество Якоби, базисы $S$ и $U$, градуированное соответствие и формула $[F_dU,F_eU]_{\mathrm s}\subset F_{d+e-1}U$ для однородных по чётности элементов. Суперкоммутатор спускается на градуированные компоненты с понижением степени на единицу и не зависит от представителей. [MatrixSuperalgebra](lean/MatrixSuperalgebra.lean), [MatrixPBWTheorem](lean/MatrixPBWTheorem.lean), [PBWPoissonBracket](lean/PBWPoissonBracket.lean) | Согласование индуцированной скобки с гамильтоновым действием на $S$. |
 | Классическая и спектральная алгебра | Нильпотентность нечётного идеала, гамильтоновы производные матричных единиц, парных квадратичных элементов и $G_i$ на конкретной $S$. Гессенбергова интерполяция, рекурсия нуль-векторов, формальный подъём решения Паде и тождество для спектрального спаривания проверены на уровне коэффициентов. [OddFiltration](lean/OddFiltration.lean), [SymmetricHamiltonian](lean/SymmetricHamiltonian.lean), [SpectralCoefficients](lean/SpectralCoefficients.lean), [SpectralLifting](lean/SpectralLifting.lean), [SpectralBezoutian](lean/SpectralBezoutian.lean) | Полная пуассонова скобка на $S$, трансверсальность гамильтоновых полей и отождествление вычислений с ограничением на сечение Хессенберга. |
 | Березиниан | Формальное блочное сопряжение, обращение матричных рядов, устранение знаменателей и усечение полиномиальной части лорановского ряда. [BerezinianReduction](lean/BerezinianReduction.lean), [FormalMatrixInverse](lean/FormalMatrixInverse.lean), [SquareZeroDeterminant](lean/SquareZeroDeterminant.lean) | Тождества березиниана и их применение на конкретной спектральной матрице. |
-| Плоские алгебры и насыщенность | Знаковое спаривание в расщеплённой модели, перенос ненулевого минора, знаковые усреднения, насыщенность при наличии сертификата миноров и вырожденный пример $2\mid2$. Для однородной пары степеней $(2,n)$ проверена нормировка уравнений замены координат над коммутативными кольцами, в том числе с нильпотентами. [PlanarPairing](lean/PlanarPairing.lean), [PlanarSpecialization](lean/PlanarSpecialization.lean), [SaturatedImage](lean/SaturatedImage.lean), [DegenerateFiber](lean/DegenerateFiber.lean), [QuadraticPlanarContraction](lean/QuadraticPlanarContraction.lean) | Ранг знакового спаривания Хаймана в неприведённых волокнах и локально-глобальный переход для семейства спектральных алгебр. |
+| Плоские алгебры и насыщенность | Знаковое спаривание в расщеплённой модели, перенос ненулевого минора, знаковые усреднения, насыщенность при наличии сертификата миноров и вырожденный пример $2\mid2$. Для однородной пары степеней $(2,n)$ проверена нормировка уравнений замены координат над коммутативными кольцами, в том числе с нильпотентами. [PlanarPairing](lean/PlanarPairing.lean), [PlanarSpecialization](lean/PlanarSpecialization.lean), [SaturatedImage](lean/SaturatedImage.lean), [DegenerateFiber](lean/DegenerateFiber.lean), [QuadraticPlanarContraction](lean/QuadraticPlanarContraction.lean) | Ранг знакового спаривания Хаймана в неприведённых волокнах и локально-глобальный переход для семейства спектральных алгебр, включая подъём однородного базиса. |
 | Квантовая конструкция | Подстановка $\Theta_-$, правило Лейбница с дефектом, взвешенный суперслед, тождество инвариантности $E_0$, понижение фильтрации оператором $D_\mu$, скалярность $D_\mu(T_i)$ и равенство символов $\sigma_2(T_i)=s_iG_i$. [QuantumDefect](lean/QuantumDefect.lean), [CanonicalTensor](lean/CanonicalTensor.lean), [QuadraticShiftSymbols](lean/QuadraticShiftSymbols.lean), [FilteredCentralizer](lean/FilteredCentralizer.lean) | Вычисление с двумя матричными копиями на центре, центральность коэффициентов Сугавары и применение сравнения по ПБВ к конкретным подалгебрам. |
 
 [PolynomialEquality](lean/PolynomialEquality.lean) проверяет общие шаги насыщенности и подъёма по нильпотентной фильтрации. Сквозная верификация равенства централизаторов требует их применения к конкретному семейству.
@@ -79,10 +92,11 @@ lean --version
 lake build
 lake env lean lean/MatrixPBWTheorem.lean
 lake env lean lean/QuadraticShiftSymbols.lean
+lake env lean lean/GlOneOne.lean
 lake env lean lean/PolynomialEquality.lean
 ```
 
-Для ключевых модулей ПБВ, индуцированной скобки и квадратичных символов декларации повторно проверены командой `lake env leanchecker MatrixPBWTheorem PBWPoissonBracket QuadraticShiftSymbols`. При чистой сборке вывод команд `#print axioms` включается в журнал. Его также можно посмотреть для выбранного файла при вызове `lake env lean`.
+Для ключевых модулей ПБВ, индуцированной скобки и квадратичных символов декларации повторно проверены командой `lake env leanchecker MatrixPBWTheorem PBWPoissonBracket QuadraticShiftSymbols GlOneOne`. При чистой сборке вывод команд `#print axioms` включается в журнал. Его также можно посмотреть для выбранного файла при вызове `lake env lean`.
 
 ### Точные расчёты
 
