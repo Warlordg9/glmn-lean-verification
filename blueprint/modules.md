@@ -1,6 +1,6 @@
 # Индекс математических модулей Lean
 
-В библиотеке `GlmnResearch` указано 255 модулей. В исходниках найдено 1005 команд `#print axioms`. На каждый модуль дана ссылка и, при наличии, переход к последней команде проверки зависимостей. Число таких команд характеризует аудит модуля и может отличаться от числа его теорем.
+В библиотеке `GlmnResearch` указано 260 модулей. В исходниках найдено 1043 команд `#print axioms`. На каждый модуль дана ссылка и, при наличии, переход к последней команде проверки зависимостей. Число таких команд характеризует аудит модуля и может отличаться от числа его теорем.
 
 [Карта доказательства](README.md) · [Журнал сборки](../build.log)
 
@@ -74,7 +74,9 @@
 | [GlOneOneClassicalCentralizer](../lean/GlOneOneClassicalCentralizer.lean) | 4 | [poisson_G_zero_iff_polynomial_pairs](../lean/GlOneOneClassicalCentralizer.lean#L209) |
 | [GlOneOneModule](../lean/GlOneOneModule.lean) | 3 | [polynomial_pairs_independent](../lean/GlOneOneModule.lean#L166) |
 | [GlOneOneOrderedAction](../lean/GlOneOneOrderedAction.lean) | 2 | [adjoint_value](../lean/GlOneOneOrderedAction.lean#L228) |
+| [GlOneOnePositiveLift](../lean/GlOneOnePositiveLift.lean) | 4 | [comparison](../lean/GlOneOnePositiveLift.lean#L154) |
 | [GlOneOneWeights](../lean/GlOneOneWeights.lean) | 3 | [value_ordered](../lean/GlOneOneWeights.lean#L163) |
+| [GlTwoOneSymbolLift](../lean/GlTwoOneSymbolLift.lean) | 6 | [restricted_topSymbol](../lean/GlTwoOneSymbolLift.lean#L210) |
 | [GradedOriginBasis](../lean/GradedOriginBasis.lean) | 5 | [basis_from_origin_and_coordinates](../lean/GradedOriginBasis.lean#L473) |
 | [HamiltonianPBWComparison](../lean/HamiltonianPBWComparison.lean) | 9 | [T_centralizing_symbol](../lean/HamiltonianPBWComparison.lean#L707) |
 | [HessenbergAdjugateOperator](../lean/HessenbergAdjugateOperator.lean) | 6 | [left_null_at_spectral_root](../lean/HessenbergAdjugateOperator.lean#L386) |
@@ -85,9 +87,11 @@
 | [HessenbergEvenLifting](../lean/HessenbergEvenLifting.lean) | 6 | [comparison_unmixed](../lean/HessenbergEvenLifting.lean#L186) |
 | [HessenbergEvenReduction](../lean/HessenbergEvenReduction.lean) | 2 | [ordinary_gen](../lean/HessenbergEvenReduction.lean#L91) |
 | [HessenbergEvenTraceBlend](../lean/HessenbergEvenTraceBlend.lean) | 1 | [coordinate_gradient](../lean/HessenbergEvenTraceBlend.lean#L120) |
+| [HessenbergExteriorLift](../lean/HessenbergExteriorLift.lean) | 12 | [mixedTerms_length](../lean/HessenbergExteriorLift.lean#L608) |
 | [HessenbergFirstVariation](../lean/HessenbergFirstVariation.lean) | 6 | [coordinate_differential_surjective](../lean/HessenbergFirstVariation.lean#L312) |
 | [HessenbergFlowSpan](../lean/HessenbergFlowSpan.lean) | 3 | [spectral_transversality](../lean/HessenbergFlowSpan.lean#L186) |
 | [HessenbergFrozenBalance](../lean/HessenbergFrozenBalance.lean) | 3 | [frozen_coordinates_balance](../lean/HessenbergFrozenBalance.lean#L271) |
+| [HessenbergFrozenPoisson](../lean/HessenbergFrozenPoisson.lean) | 10 | [hessenberg_frozen_weighted_odd_quadratic](../lean/HessenbergFrozenPoisson.lean#L655) |
 | [HessenbergLeftContinuant](../lean/HessenbergLeftContinuant.lean) | 2 | [left_coordinate_leading](../lean/HessenbergLeftContinuant.lean#L188) |
 | [HessenbergMultiplicationBridge](../lean/HessenbergMultiplicationBridge.lean) | 3 | [actual_multiplication_pair](../lean/HessenbergMultiplicationBridge.lean#L124) |
 | [HessenbergOddCoordinateBasis](../lean/HessenbergOddCoordinateBasis.lean) | 2 | [coordinate_basis](../lean/HessenbergOddCoordinateBasis.lean#L203) |
@@ -140,6 +144,7 @@
 | [PBWTensorCoefficient](../lean/PBWTensorCoefficient.lean) | 8 | [top_coefficient_eq_factorials](../lean/PBWTensorCoefficient.lean#L472) |
 | [PairingSpecialization](../lean/PairingSpecialization.lean) | 5 | [quotientMap_reconstruct](../lean/PairingSpecialization.lean#L149) |
 | [PlanarPairing](../lean/PlanarPairing.lean) | 11 | [alternatingPairing_nondegenerate](../lean/PlanarPairing.lean#L405) |
+| [PlanarPairingReduction](../lean/PlanarPairingReduction.lean) | 6 | [rectangular_collision_constraint](../lean/PlanarPairingReduction.lean#L423) |
 | [PlanarSpecialization](../lean/PlanarSpecialization.lean) | 6 | [rank_bound_of_contracted_determinant](../lean/PlanarSpecialization.lean#L222) |
 | [PoissonOddFiltration](../lean/PoissonOddFiltration.lean) | 3 | [hamiltonian_symbol_well_defined](../lean/PoissonOddFiltration.lean#L221) |
 | [PoissonShiftCoefficients](../lean/PoissonShiftCoefficients.lean) | 2 | [shifted_invariant_coefficients_commute](../lean/PoissonShiftCoefficients.lean#L182) |

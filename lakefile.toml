@@ -261,6 +261,11 @@ roots = [
   "HessenbergEvenLifting",
   "HessenbergFrozenBalance",
   "HessenbergMultiplicationBridge",
+  "GlOneOnePositiveLift",
+  "GlTwoOneSymbolLift",
+  "HessenbergExteriorLift",
+  "HessenbergFrozenPoisson",
+  "PlanarPairingReduction",
 ]
 
 [[lean_exe]]
