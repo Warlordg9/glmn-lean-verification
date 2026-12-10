@@ -8,7 +8,7 @@
 \begin{proof}\leanok
 Два встречных произведения имеют квадрат нуль. Их перекрёстное произведение равно \(-\omega\) из-за одной перестановки нечётных букв. Поэтому квадрат разности равен \(2\omega\). Третий \(G_i\) принадлежит алгебре сдвига по интерполяции квадратичных коэффициентов.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/lean/GlTwoOneSymbolLift.lean#L90}{Код Lean}.
-Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L440}{пример 6.1, ручной расчёт}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L459}{пример 6.1, ручной расчёт}.
 \end{proof}
 
 \begin{theorem}[Полное сравнение в первом смешанном размере]\label{thm:GlOneOneLift}
@@ -18,7 +18,7 @@
 \begin{proof}\leanok\uses{thm:OneOne,thm:Implication}
 Явный классический централизатор состоит из элементов \(f(a,b)+g(a,b)E_{12}E_{21}\). Линейные коэффициенты порождают \(a,b\), а встречное произведение является обратимым скалярным кратным одного \(G_i\). Для однородного элемента оставляем мономы заданной степени. В условии подъёма можно взять \(y=x\).
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/lean/GlOneOnePositiveLift.lean#L118}{Код Lean}.
-Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L765}{§9, классический и квантовый примеры}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L792}{§9, классический и квантовый примеры}.
 \end{proof}
 
 \begin{theorem}[Умножение и сборка поднимаемых символов]\label{thm:SymbolAssembly}
@@ -28,7 +28,7 @@
 \begin{proof}\leanok\uses{thm:Zero,thm:Implication}
 После умножения всякая поправка выше первого слоя остаётся выше суммы двух порядков. Поэтому суммы и произведения подъёмов дают нужные символы. Lean выводит сравнение из двух явных предпосылок: реализации квадратичных символов и порождения всех символов централизатора.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/lean/HessenbergExteriorLift.lean#L70}{Код Lean}.
-Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L420}{§6.1, снятие слоя}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L439}{§6.1, снятие слоя}.
 \end{proof}
 
 \begin{theorem}[Скобка с нечётными координатами на буквальном сечении]\label{thm:FrozenContractions}
@@ -38,7 +38,7 @@
 \begin{proof}\leanok
 Сечение меняет чётные координаты. Замороженная скобка с нечётной буквой действует только на встречную нечётную букву. Правило произведения переносит это утверждение на квадратичное действие. Член, в котором скобка действует на чётный коэффициент, умножается на две нечётные буквы и имеет порядок \(q+2\). Поэтому он выпадает из символа порядка \(q\).
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/lean/HessenbergFrozenPoisson.lean#L204}{Код Lean}.
-Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L296}{лемма 4.1, спектральное действие}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L313}{лемма 4.1, спектральное действие}.
 \end{proof}
 
 \begin{theorem}[Коммутант и снятие знаменателей]\label{thm:PlanarReduction}
@@ -48,7 +48,7 @@
 \begin{proof}\leanok\uses{thm:OddAction,thm:Saturation}
 В первом случае сбалансированное отождествление с регулярным представлением сводит доказательство к значению оператора на единице. Во втором случае взвешенная треугольность позволяет восстановить полиномиальные координаты обратной подстановкой. Применение ко всем промежуточным внешним степеням требует предоставить такие опорные миноры или другой сертификат насыщенности. В прямоугольном семействе дополнительный оператор в волокне \(s=0\) имеет в этих двух позициях единицу и ноль. Он не продолжается до коммутирующего оператора над \(K[s]\).
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/lean/PlanarPairingReduction.lean#L343}{Код Lean}.
-Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L364}{лемма 5.1}, \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L576}{пример 7.6}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L383}{лемма 5.1}, \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L711}{пример 8.6}.
 \end{proof}
 
 \begin{theorem}[Положительные степени одного глобального элемента]\label{thm:MixedPowers}
@@ -58,7 +58,7 @@
 \begin{proof}\leanok\uses{thm:SymbolAssembly}
 В сумме сокращаются встречные слагаемые с обоими индексами из одного блока. Остаются только произведения двух нечётных букв. Применяем правило умножения символов последовательно. В верхней степени \(k=mn\) Lean вычисляет саму степень. Она равна \((mn)!\) умноженному на произведение всех взвешенных встречных пар, по одной паре из каждого прямоугольного места. Каждый сомножитель содержит две свои нечётные буквы. При простом спектре их числовые веса обратимы. Чтобы использовать эту формулу для произвольного верхнего символа, ещё нужно перенести его чётный коэффициент с сохранением полной степени.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/lean/HessenbergExteriorLift.lean#L253}{Код Lean}.
-Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L129}{§1.1, определение гамильтонианов}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/1859608084fff454adc02936b5d17b597ca3d6b9/manuscript/polynomial_equality.tex#L133}{§1.1, определение гамильтонианов}.
 \end{proof}
 
 Для произвольных \(m,n>0\) теперь остаётся предъявить достаточно квадратичных подъёмов и доказать, что их произведения с чётными координатами выражают каждый ограниченный символ. В первом слое коммутант уже описан на спектральной стороне. Нужно связать выбранный спектральный функционал с коэффициентом конкретного сдвинутого суперследа нужной полной степени. В промежуточных слоях дополнительно нужно провести сравнение над кольцом параметров. Достаточный критерий для этого сравнения проверен, а единый сертификат для общего семейства неприведённых плоских пересечений остаётся открытым в Lean. Именно эти входы нужны проверенной теореме~\ref{thm:SymbolAssembly}.
