@@ -1,6 +1,6 @@
 # Lean Blueprint · Алгебра сдвига аргумента для $\mathfrak{gl}_{m\mid n}$
 
-[Читать новую версию в PDF](blueprint.pdf) · [69 объявлений Lean с объяснениями](declarations.md) · [Указатель 260 модулей](modules.md) · [Рукопись](../manuscript/Glmn_Polynomial_Equality.pdf)
+[Читать новую версию в PDF](blueprint.pdf) · [69 объявлений Lean с объяснениями](declarations.md) · [Указатель 260 модулей](modules.md) · [Рукопись](../manuscript/Glmn_Polynomial_Equality.pdf) · [Где в литературе находится каждое используемое утверждение](sources.md)
 
 ## Как читать
 

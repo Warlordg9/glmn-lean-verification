@@ -37,6 +37,7 @@ v^2=\xi(h-\xi\eta)\eta=hv.
 \begin{proof}\leanok
 Упорядочивание даёт порождение. Последовательные координатные квазипроизводные отделяют коэффициент слова максимальной длины. На диагонали спаривания стоят произведения факториалов кратностей.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/MatrixPBWTheorem.lean#L22}{Lean: \nolinkurl{ordered_basis}}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L792}{§10, формальная проверка}.
 \end{proof}
 
 \subsection{Почему весь квадратичный коммутант коммутативен}
@@ -61,6 +62,7 @@ xy=\iota(xy)=\iota(y)\iota(x)=yx.
 \begin{proof}\leanok\uses{thm:PBW,thm:Poisson}
 Старший символ связывает транспонирование в \(U\) с классической инволюцией. Транспонирование фиксирует коммутант поточечно и обращает порядок множителей. Для максимальности используется принадлежность самих \(T_i\) коммутанту.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/QuantumKernelCommutativity.lean#L26}{Lean: \nolinkurl{quantum_kernel_commutative}}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L161}{теорема 1.2}, \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L700}{§8, независимое доказательство коммутативности}.
 \end{proof}
 
 \subsection{Квазипроизводная, центр и подъём классических коэффициентов}
@@ -70,7 +72,7 @@ xy=\iota(xy)=\iota(y)\iota(x)=yx.
 D_0(ab)=(D_0a)b+a(D_0b)-(D_0a)(D_0b),\qquad
 D_\mu a=\operatorname{str}_0(\mu D_0a).
 \]
-Здесь \(\operatorname{str}_0\) берёт суперслед только по числовой матрице. Правило показывает, зачем нужна матричная конструкция. После перехода к старшему символу первое и второе слагаемые дают обычное дифференцирование. Последнее понижает степень дополнительно и хранит квантовую поправку.
+Здесь \(\operatorname{str}_0\) берёт суперслед только по числовой матрице. Правило показывает, зачем нужна матричная конструкция. Для обычной матричной алгебры точная формула дана в \href{https://arxiv.org/pdf/2309.15684#page=4}{Икэда–Молев–Шарыгин, (2.8)}. Результаты о коммутировании и порождении для обычной алгебры даны в \href{https://www.mathnet.ru/rus/faa4126}{Шарыгин, §4, теорема 1, с. 130} и \href{https://arxiv.org/pdf/2309.15684#page=2}{Икэда–Молев–Шарыгин, теорема 1.1}, \href{https://arxiv.org/pdf/2309.15684#page=8}{теорема 2.6}. Суперзнаки и конкретный коммутатор вычислены в \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L815}{приложении A рукописи}. После перехода к старшему символу первое и второе слагаемые дают обычное дифференцирование. Последнее понижает степень дополнительно и хранит квантовую поправку.
 
 В \(\mathfrak{gl}_{1\mid1}\) имеем \(D_0\xi=-e_{21}\) и \(D_0\eta=e_{12}\), где \(e_{ij}\) обозначают числовые матричные единицы. Их диагональные компоненты нулевые. Произведение \(-(D_0\xi)(D_0\eta)\) равно \(e_{22}\). После взятия взвешенного суперследа получается
 \[
@@ -100,6 +102,7 @@ R_i(a)=\operatorname{str}_0\bigl(\mu[D_0T_i,D_0a]\bigr).
 \begin{proof}\leanok\uses{thm:PBW}
 Матричное правило произведения определяет дефект квазипроизводной. Его зануление на центральном элементе переносится на итерации. Старший символ итераций и произведений вычисляется по фильтрации ПБВ.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/QuasiderivativeShiftAlgebra.lean#L28}{Lean: \nolinkurl{inside_quantum_kernel}}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L815}{приложение A}.
 \end{proof}
 
 \subsection{Что означает сингулярность в вакуумном модуле}
@@ -118,6 +121,8 @@ R_i(a)=\operatorname{str}_0\bigl(\mu[D_0T_i,D_0a]\bigr).
 \]
 При \(m=n\) остаётся второе слагаемое, и то же доказательство применимо. Проверка охватывает все указанные нормальные коэффициенты, в том числе при равных размерах блоков.
 
+Для матрицы Мэнина и коэффициентов Сегала–Сугавары точный первоисточник — \href{https://arxiv.org/pdf/0911.3447#page=24}{Молев–Рагуси, лемма 3.1 и теорема 3.2}.
+
 \begin{theorem}[Сингулярность нормальных коэффициентов]\label{thm:Vacuum}
 \lean{SugawaraAllModeSingularity.generalized_sugawara_singular}\leanok
 Для каждого \(k\) и \(0\leq q\leq k\) класс нормального коэффициента следовой степени в критическом вакуумном модуле сингулярен относительно всех неотрицательных мод. Учитывается также случай \(m=n\).
@@ -126,6 +131,7 @@ R_i(a)=\operatorname{str}_0\bigl(\mu[D_0T_i,D_0a]\bigr).
 \begin{proof}\leanok
 Проверяются нулевая и первая моды. Соотношения токов и перенос к нормальным коэффициентам дают зануление всех остальных неотрицательных мод.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/SugawaraAllModeSingularity.lean#L73}{Lean: \nolinkurl{generalized_sugawara_singular}}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L676}{§8, критический вакуум}.
 \end{proof}
 
 \subsection{От аффинных токов к одноточечным операторам}
@@ -171,6 +177,8 @@ v=\frac{h(a-b)+2h-c_{2,2}}{2}.
 \]
 Так обе конструкции дают один результат в минимальном смешанном примере. Это разбор вручную. Утверждения Lean о формах двух централизаторов в размере \(1\mid1\) указаны в разделе о малых размерностях. Для всех размеров установлены квантовые включения и формулы для символов. Общий переход от них к равенству разобран в разделе~\ref{sec:comparison}.
 
+Диагональная добавка и вычисление токов приведены у Молева–Рагуси. \href{https://arxiv.org/pdf/0911.3447#page=29}{Формула (3.15) и следствие 3.7}, \href{https://arxiv.org/pdf/0911.3447#page=30}{формула (3.16)}. Прямое доказательство коммутирования именно с \(T_i\) дано в \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L725}{лемме 8.3 рукописи}.
+
 \begin{theorem}[Одноточечные коэффициенты]\label{thm:Trace}
 \lean{EvaluatedTraceQuadratic.coefficient_commutes_T, EvaluatedTraceQuadratic.trace_commutation}\leanok
 Каждый вычисленный одноточечный коэффициент суперследа коммутирует с каждым \(T_i\). При простом спектре такие коэффициенты коммутируют попарно.
@@ -179,7 +187,8 @@ v=\frac{h(a-b)+2h-c_{2,2}}{2}.
 \begin{proof}\leanok\uses{thm:QuantumKernel}
 Для первого равенства используется конечная формула Лакса и сокращение под суперследом. Для второго достаточно коммутативности квадратичного коммутанта. Этот аргумент доступен независимо от общего подъёма классических символов.
 \href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/EvaluatedTraceQuadratic.lean#L86}{Lean: \nolinkurl{coefficient_commutes_T}}.
+Место в рукописи — \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L725}{лемма 8.3}.
 \end{proof}
 
 
-В частности, рукопись выводит случай гипотезы A.7 Молева, Нёркомб и Рагуси при простом спектре и нормировке функционала \(E_{ij}\mapsto\delta_{ij}s_i\mu_i\). Доказательство использует включение одноточечных коэффициентов в образ критического центра и тот факт, что весь этот образ коммутирует с \(T_i\). После сравнения этот коммутант уже описан через \(\mathcal A_\mu\). В Lean проверены сингулярность конкретных коэффициентов, их подстановка и конечное коммутирование. Для равенства с образом всего центра рукопись использует общий шаг сравнения и свойства самого вычисления центра.
+В частности, рукопись выводит случай гипотезы A.7 Молева, Нёркомб и Рагуси при простом спектре и нормировке функционала \(E_{ij}\mapsto\delta_{ij}s_i\mu_i\). Доказательство использует включение одноточечных коэффициентов в образ критического центра и тот факт, что весь этот образ коммутирует с \(T_i\). После сравнения этот коммутант уже описан через \(\mathcal A_\mu\). В Lean проверены сингулярность конкретных коэффициентов, их подстановка и конечное коммутирование. Для равенства с образом всего центра рукопись использует общий шаг сравнения и свойства самого вычисления центра. \href{https://arxiv.org/pdf/2607.06926v1#page=47}{Молев–Нёркомб–Рагуси, (A.23) и предложение A.6}, \href{https://arxiv.org/pdf/2607.06926v1#page=48}{гипотеза A.7}, \href{https://github.com/Warlordg9/glmn-lean-verification/blob/c664fd86c742a93de3e5255568e11af89ade7e47/manuscript/polynomial_equality.tex#L702}{рукопись, следствие 8.1}. Предложение A.6 даёт включение вычисленных коэффициентов в образ критического центра. Равенство для простого спектра доказывается в следствии 8.1 рукописи.
