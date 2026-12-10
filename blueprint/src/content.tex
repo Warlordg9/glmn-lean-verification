@@ -1,243 +1,29 @@
-Пусть \(K\) — поле характеристики нуль, \(m+n\geq1\), а чётный сдвиг \(\mu\) диагонален в однородном базисе и имеет попарно различные собственные значения. Пишем \(S=S(\mathfrak{gl}_{m\mid n})\), \(U=U(\mathfrak{gl}_{m\mid n})\), \(s_i=(-1)^{|i|}\). Обозначение \(\mathfrak j\) относится к идеалу нечётных образующих в \(S\). Геометрические утверждения рукописи рассматриваются над \(\mathbb C\).
+В задаче задано несколько явных квадратичных выражений в матричных координатах. Мы хотим описать emph{все} выражения, которые с ними коммутируют. Проверить одно выражение можно подстановкой. Трудность состоит в том, чтобы предъявить способ построения любого выражения, прошедшего проверку.
 
-Для чтения основной теоремы достаточно начать с раздела~\ref{sec:comparison}. Разделы~\ref{sec:s} и~\ref{sec:u} раскрывают классическую и квантовую части доказательства. Ссылки Lean ведут к объявлениям в исходном коде. В графе стрелка указывает математическую зависимость выбранных утверждений. Явные предположения входят в формулировку проверенной теоремы. Задачами формализации отмечены переходы, для которых общего доказательства в проекте пока нет.
+У нас есть кандидат на ответ. Берём следы степеней матрицы, сдвинутой на фиксированную диагональную матрицу, и извлекаем коэффициенты по параметру сдвига. Из этих коэффициентов можно составлять суммы и произведения. Теорема рукописи утверждает, что таким образом получаются все классические решения. Она также утверждает, что в квантовой задаче сходятся две конструкции, построенные совершенно разными способами. Ниже мы сначала выпишем объекты, затем разберём доказательство по ходам и укажем, какое утверждение на каждом шаге проверяет Lean.
 
-\section{Симметрическая супералгебра и сечение Хессенберга}
+\subsection*{Какие здесь матрицы и два вида умножения}
 
-\label{sec:s}
+Работаем над полем \(K\) характеристики нуль. У первых \(m\) индексов чётность \(|i|=0\), у следующих \(n\) чётность \(|i|=1\), и \(m+n\geq1\). У матричной единицы \(E_{ij}\) чётность \(|i|+|j|\) по модулю два. Поэтому оба диагональных блока чётны, а два прямоугольных блока, связывающих их, нечётны. Пишем \(s_i=(-1)^{|i|}\). Сдвиг \(\mu\) диагонален и все \(\mu_i\) попарно различны. Это гарантирует, что знаменатели \(\mu_i-\mu_j\) при \(i\ne j\) обратимы. В геометрической части берём \(K=\mathbb C\), чтобы прослеживать точки вдоль комплексных петель.
 
-\begin{theorem}[Две скобки в классической задаче]\label{thm:Poisson}
-\lean{SymmetricKernelCommutativity.classical_kernel_poisson_commutative, SymmetricKernelWeights.classical_kernel_cartan_zero, SymmetricKernelFrozenShift.classical_kernel_with_generated}\leanok
-Положим \(G_i=\sum_{j\ne i}s_j E_{ij}E_{ji}/(\mu_i-\mu_j)\). Их общий пуассонов централизатор имеет нулевой картанов вес и пуассоново коммутативен. Для \(x\) из этого централизатора и однородного элемента \(y\) алгебры сдвига одновременно выполняются \(\{x,y\}=\{x,y\}_{\mu}=0\).
-\end{theorem}
+\begin{itemize}
+\item В \(S=S(\mathfrak{gl}_{m\mid n})\) чётные буквы ведут себя как обычные переменные многочлена, нечётные при перестановке меняют знак и имеют квадрат нуль. Здесь проверка коммутирования означает \(\{G_i,f\}=0\) для каждого \(i\), где \(\{\cdot,\cdot\}\) есть пуассонова скобка.
+\item В \(U=U(\mathfrak{gl}_{m\mid n})\) при перестановке букв появляется член меньшей степени, заданный скобкой Ли. Здесь проверка записывается как \(T_i a=aT_i\) в самой алгебре \(U\). Все \(T_i\) чётны.
+\end{itemize}
 
-\begin{proof}\leanok
-Сравнение младших внедиагональных членов даёт нулевой вес. Супертранспонирование фиксирует элементы ядра и меняет знак скобки. Для замороженной скобки используется тождество сдвинутого инварианта.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/SymmetricKernelCommutativity.lean#L156}{Lean: \nolinkurl{classical_kernel_poisson_commutative}}.
-\end{proof}
+Формулы \(G_i\) и \(T_i\) приведены в теоремах~\ref{thm:Poisson} и~\ref{thm:QuantumKernel}. Пример~\ref{thm:OneOne} позволяет увидеть различие между двумя умножениями уже на двух нечётных буквах \(\xi=E_{12}\) и \(\eta=E_{21}\). В \(S\) имеем \((\xi\eta)^2=0\), в \(U\) имеем \((\xi\eta)^2=(E_{11}+E_{22})\xi\eta\). Сама пара букв та же самая. Меняется правило, по которому мы раскрываем квадрат.
 
-\begin{theorem}[Обнаружение символа на сечении]\label{thm:Detection}
-\lean{ConcreteHessenbergDetection.detect_hessenberg, ConcreteHessenbergDetection.concrete_transverse}\leanok
-Пусть \(x\in\operatorname{Cent}^{\mathrm{Pois}}_S(G_i)\cap\mathfrak j^q\). Если символ \(\sigma_q(x)\) обращается в нуль на произведении двух сечений Хессенберга, то \(\sigma_q(x)=0\) во всём \(S\).
-\end{theorem}
+\subsection*{Три множества, которые нужно сравнить}
 
-\begin{proof}\leanok
-Касательные значения следовых гамильтоновых полей дают поперечные направления. Для младшей ненулевой компоненты уравнения ядра исключают зависимость от этих направлений. Ограничение на сечение тогда определяет эту компоненту.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/ConcreteHessenbergDetection.lean#L29}{Lean: \nolinkurl{detect_hessenberg}}.
-\end{proof}
+Классическую алгебру \(\overline{\mathcal A}_\mu\) порождают коэффициенты по \(t\) в \(\operatorname{str}(E+t\mu)^p\), где \(E=(s_jE_{ij})\), а суперслед вычитает след второго диагонального блока из следа первого. Квантовая алгебра \(\mathcal A_\mu^D\) построена повторным применением квазипроизводной \(D_\mu\) к центральным элементам. Одноточечная алгебра Годена \(\mathcal A_\mu\) построена из коэффициентов дифференциального оператора с одним полюсом. Раздел~\ref{sec:u} объясняет обе квантовые конструкции. В каждой задаче нужно сравнить результат построения с множеством всех решений уравнений коммутирования.
 
-\begin{theorem}[Подъём слоя нулевого порядка]\label{thm:Zero}
-\lean{HessenbergEvenLifting.lift_odd_degree_zero}\leanok
-Для однородного элемента \(x\) степени \(d\) из классического централизатора существует элемент \(y\) алгебры сдвига той же степени с совпадающей чётной редукцией. Утверждение справедливо и при двух непустых блоках.
-\end{theorem}
+\subsection*{Как читать карту вместе с доказательством}
 
-\begin{proof}\leanok
-Взвешенные координаты нижней части матриц восстанавливаются треугольной индукцией. Подъёмы их комбинаций сохраняют исходную симметрическую степень.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/HessenbergEvenLifting.lean#L120}{Lean: \nolinkurl{lift_odd_degree_zero}}.
-\end{proof}
+Теорема о максимальности \(\operatorname{Cent}_U(T_i)\) проверена Lean независимо от его совпадения с двумя алгебрами сдвига. Для совпадения см.~раздел~\ref{sec:comparison}. Там отдельно записано, что уже следует из проверенной импликации, и что нужно доказать, чтобы применить её при \(m,n>0\). В пояснении к свободному базису важно следить, над каким кольцом берутся коэффициенты. В геометрическом разделе нужно следить, вычисляется ли коммутант над всем кольцом параметров или заново после их подстановки.
 
-\begin{theorem}[Базис спектрального пересечения]\label{thm:Spectral}
-\lean{SpectralAlgebraBasis.product_basis, SpectralAlgebraIdeal.Data.exact_initial_ideal}\leanok
-Пусть \(P,Q\) имеют предписанные старшие формы с раздельными наклонами двух блоков. В факторе \(\mathcal B=R[\lambda,t]/(P,Q)\) произведения выбранных линейных множителей дают систему из \(mn\) координат над кольцом коэффициентов \(R\); координатное отображение биективно.
-\end{theorem}
+В графе стрелка означает математическую зависимость выбранных утверждений. Задачи формализации обозначают переходы, у которых пока нет общего доказательства в Lean. Ссылки около теорем ведут в код. В разделе~\ref{sec:s} прослеживается путь от уравнений коммутирования до операторов на конечной спектральной алгебре. Если хочется начать с расчёта без этой подготовки, откройте пример~\ref{thm:OneOne}, а затем раздел~\ref{sec:comparison}. Подробный \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/blueprint/declarations.md}{указатель объявлений} переводит каждую из 51 сигнатуры карты на математический язык. \href{https://github.com/Warlordg9/glmn-lean-verification/blob/main/manuscript/Glmn_Polynomial_Equality.pdf}{Полный текст рукописи} содержит письменные доказательства и расчёты в малых размерах.
 
-\begin{proof}\leanok
-Соотношение старших форм контролирует начальный идеал. Последовательное снятие старшего члена даёт порождение, а независимость старших форм произведений даёт единственность коэффициентов.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/SpectralAlgebraBasis.lean#L457}{Lean: \nolinkurl{product_basis}}.
-\end{proof}
-
-\begin{theorem}[Квадратичный числитель и действие умножения]\label{thm:OddAction}
-\lean{SpectralNumeratorFactorization.hessenberg_numerator_factors, HessenbergOddCoordinateBasis.Pair.coordinate_basis, HessenbergMultiplicationBridge.actual_multiplication_pair}\leanok
-На спектральном пересечении числитель нечётной поправки раскладывается как \(\beta\gamma\). При указанных в коде отождествлениях таблицы и двух координатных базисов каждое \(b\in\mathcal B\) задаёт пару матричных действий \((m_b^*,-m_b)\).
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:Spectral}
-Присоединённые матрицы на общем спектральном нуле раскладываются в столбец и строку. Замороженное спаривание согласует действия на двух блоках. Для общего подъёма остаётся применить эти матричные формулы к пуассоновым символам на самом сечении.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/SpectralNumeratorFactorization.lean#L88}{Lean: \nolinkurl{hessenberg_numerator_factors}}.
-\end{proof}
-
-\begin{theorem}[Критерий насыщенности и два сертификата]\label{thm:Saturation}
-\lean{ConstantRankPivot.UnitPivot.full_image_saturated, MonogenicPairing.monogenic_staircase_determinant, QuadraticOriginRank22.spectral_minor_certificate}\leanok
-При наличии обратимого опорного минора и выражений остальных столбцов через опорные образ насыщен относительно регулярного множителя. Для монического уравнения одной переменной получен определитель единица порядка \(d!\). Для однородного волокна \(2\mid2\) построен явный сертификат порядка \(24\).
-\end{theorem}
-
-\begin{proof}\leanok
-Координаты восстанавливаются по опорным столбцам. Для монического уравнения матрица выбранных слов треугольна. В четырёхмерном примере произведение выделенных матриц даёт единичную матрицу размера \(24\).
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/ConstantRankPivot.lean#L269}{Lean: \nolinkurl{full_image_saturated}}.
-\end{proof}
-
-\begin{problem}[Общее плоское волокно]\label{goal:PlanarPairing}
-\notready\uses{thm:Spectral,thm:Saturation}
-Для используемого семейства плоских пересечений требуется реализовать общий шаг со знаковым спариванием, обеспечивающий насыщенность образа во всех нужных внешних степенях, включая немоногенные волокна. В §5 рукописи этот шаг выведен из теоремы Хаймана о схеме Гильберта точек плоскости. Приведённые выше сертификаты объясняют частные случаи и существующий формальный критерий.
-\end{problem}
-
-\section{Обёртывающая алгебра, квазипроизводная и операторы Годена}
-
-\label{sec:u}
-
-\begin{theorem}[Базис Пуанкаре–Биркгофа–Витта]\label{thm:PBW}
-\lean{MatrixPBWTheorem.ordered_basis, MatrixPBWTheorem.gradedSymbol_injective, MatrixPBWTheorem.gradedSymbol_range, MatrixPBWTheorem.gradedSymbol_mul}\leanok
-Упорядоченные допустимые слова дают единственные конечные координаты в \(S\) и \(U\). Символ отождествляет \(F_dU/F_{d-1}U\) с \(S^d\) и согласуется с произведением.
-\end{theorem}
-
-\begin{proof}\leanok
-Упорядочивание даёт порождение. Последовательные координатные квазипроизводные отделяют коэффициент слова максимальной длины. На диагонали спаривания стоят произведения факториалов кратностей.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/MatrixPBWTheorem.lean#L22}{Lean: \nolinkurl{ordered_basis}}.
-\end{proof}
-
-\begin{theorem}[Квадратичный коммутант]\label{thm:QuantumKernel}
-\lean{QuantumKernelCommutativity.quantum_kernel_commutative, QuantumKernelCommutativity.quantum_kernel_maximal, QuadraticShiftSymbols.T_gradedSymbol}\leanok
-Пусть \(T_i=\sum_{j\ne i}s_i s_j E_{ij}E_{ji}/(\mu_i-\mu_j)\) с произведением в \(U\). Тогда \(\sigma_2(T_i)=s_iG_i\). Обычный коммутант \(\operatorname{Cent}_U(T_i)\) коммутативен и максимален среди коммутативных подалгебр при любом \(m,n\) и простом спектре.
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:PBW,thm:Poisson}
-Старший символ связывает транспонирование в \(U\) с классической инволюцией. Транспонирование фиксирует коммутант поточечно и обращает порядок множителей. Для максимальности используется принадлежность самих \(T_i\) коммутанту.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/QuantumKernelCommutativity.lean#L26}{Lean: \nolinkurl{quantum_kernel_commutative}}.
-\end{proof}
-
-\begin{theorem}[Итерации квазипроизводной]\label{thm:Quasi}
-\lean{QuasiderivativeShiftAlgebra.inside_quantum_kernel, QuasiderivativeShiftAlgebra.lift_classical_generated}\leanok
-Алгебра \(\mathcal A_\mu^D\), порождённая \(D_\mu^r z\) для центральных \(z\), содержится в коммутанте \(T_i\). Для элементов, порождённых классическими коэффициентами, построены квантовые подъёмы с заданным старшим символом.
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:PBW}
-Матричное правило произведения определяет дефект квазипроизводной. Его зануление на центральном элементе переносится на итерации. Старший символ итераций и произведений вычисляется по фильтрации ПБВ.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/QuasiderivativeShiftAlgebra.lean#L28}{Lean: \nolinkurl{inside_quantum_kernel}}.
-\end{proof}
-
-\begin{theorem}[Сингулярность нормальных коэффициентов]\label{thm:Vacuum}
-\lean{SugawaraAllModeSingularity.generalized_sugawara_singular}\leanok
-Для каждого \(k\) и \(0\leq q\leq k\) класс нормального коэффициента следовой степени в критическом вакуумном модуле сингулярен относительно всех неотрицательных мод. Учитывается также случай \(m=n\).
-\end{theorem}
-
-\begin{proof}\leanok
-Проверяются нулевая и первая моды. Соотношения токов и перенос к нормальным коэффициентам дают зануление всех остальных неотрицательных мод.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/SugawaraAllModeSingularity.lean#L73}{Lean: \nolinkurl{generalized_sugawara_singular}}.
-\end{proof}
-
-\begin{theorem}[Одноточечные коэффициенты]\label{thm:Trace}
-\lean{EvaluatedTraceQuadratic.coefficient_commutes_T, EvaluatedTraceQuadratic.trace_commutation}\leanok
-Каждый вычисленный одноточечный коэффициент суперследа коммутирует с каждым \(T_i\). При простом спектре такие коэффициенты коммутируют попарно.
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:QuantumKernel}
-Для первого равенства используется конечная формула Лакса и сокращение под суперследом. Для второго достаточно коммутативности квадратичного коммутанта. Этот аргумент доступен независимо от общего подъёма классических символов.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/EvaluatedTraceQuadratic.lean#L86}{Lean: \nolinkurl{coefficient_commutes_T}}.
-\end{proof}
-
-\section{Итоговая теорема и граница формализации}
-
-\label{sec:comparison}
-
-\begin{definition}[Условие подъёма положительных слоёв]\label{def:LiftPredicate}
-\lean{HessenbergEvenLifting.PositiveHessenbergLift}\leanok
-Обозначим сечение через \(\mathcal S\). Для всяких \(d\), \(q\in\{2,4,\dots,2mn\}\) и однородного \(x\in \operatorname{Cent}^{\mathrm{Pois}}_S(G_i)\cap\mathfrak j^q\) степени \(d\) требуется \(y\in\overline{\mathcal A}_\mu\cap\mathfrak j^q\) той же степени с
-\[
-              \sigma_q(x)|_{\mathcal S}=\sigma_q(y)|_{\mathcal S}.
-\]
-В Lean это определение предложения. Существование всех таких \(y\) составляет отдельную задачу ниже.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/HessenbergEvenLifting.lean#L127}{Lean: \nolinkurl{PositiveHessenbergLift}}.
-\end{definition}
-
-\begin{definition}[Содержание сравнения]\label{def:Comparison}
-\lean{HessenbergEvenLifting.Comparison}\leanok
-Сравнение состоит из четырёх частей: равенства порождённой алгебры с классическим ядром в каждой однородной степени, равенства \(\mathcal A_\mu^D=\mathcal A_\mu\), равенства \(\mathcal A_\mu=\operatorname{Cent}_U(T_i)\) и максимальности \(\mathcal A_\mu\). Здесь \(\mathcal A_\mu\) порождена одноточечными коэффициентами. Вопрос о свободном базисе рассматривается отдельно.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/HessenbergEvenLifting.lean#L158}{Lean: \nolinkurl{Comparison}}.
-\end{definition}
-
-\begin{theorem}[Теорема сравнения при условии подъёма]\label{thm:Implication}
-\lean{HessenbergEvenLifting.comparison_of_positive_hessenberg_lift, FiniteHessenbergArgumentShift.comparison_of_hessenberg_lift}\leanok
-При простом спектре условие подъёма положительных слоёв влечёт все четыре утверждения сравнения. Эта импликация доказана в Lean для всех размеров.
-\end{theorem}
-
-\begin{proof}\leanok\uses{def:LiftPredicate,def:Comparison,thm:Zero,thm:Detection,thm:Quasi,thm:Trace}
-Нулевой слой поднимается отдельно. После вычитания подъёма обнаружение на сечении повышает порядок остатка. Конечность фильтрации даёт классическое равенство. Последовательное снятие старшего ПБВ-символа даёт квантовые равенства.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/HessenbergEvenLifting.lean#L168}{Lean: \nolinkurl{comparison_of_positive_hessenberg_lift}}.
-\end{proof}
-
-\begin{theorem}[Сравнение при одном пустом блоке]\label{thm:Unmixed}
-\lean{HessenbergEvenLifting.comparison_unmixed, HessenbergEvenLifting.hessenbergLift_of_unmixed}\leanok
-Если \(mn=0\), то при простом спектре все четыре утверждения сравнения выполняются без гипотезы о подъёме.
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:Implication}
-При \(mn=0\) не существует \(q\) с \(0<q\leq2mn\). Поэтому условие положительных слоёв выполнено, а конструкция нулевого слоя применима в любой размерности.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/HessenbergEvenLifting.lean#L175}{Lean: \nolinkurl{comparison_unmixed}}.
-\end{proof}
-
-\begin{problem}[Подъём при двух непустых блоках]\label{goal:MixedLift}
-\notready\uses{def:LiftPredicate,thm:OddAction,goal:PlanarPairing}
-Требуется доказать условие подъёма для всякого простого спектра при \(m,n>0\). В §§4–6 рукописи квадратичные символы реализуют умножение в \(\mathcal B\). Насыщенность и поляризация позволяют получить прообраз каждого ограниченного символа над кольцом коэффициентов. Для формализации нужно связать эти прообразы с однородными элементами конкретной алгебры сдвига. Пример 6.1 показывает такой подъём в семействе \(2\mid1\).
-\end{problem}
-
-\begin{problem}[Безусловное сравнение в смешанном случае]\label{goal:MixedComparison}
-\notready\uses{goal:MixedLift,thm:Implication}
-Утверждения сравнения для произвольных \(m,n>0\) при простом спектре сформулированы и доказаны в рукописи. Для получения безусловной теоремы Lean достаточно подставить доказательство предыдущей цели в уже проверенную импликацию.
-\end{problem}
-
-\begin{theorem}[Сборка базисов по конечной фильтрации]\label{thm:Basis}
-\lean{FiniteFilteredBasis.Data.evaluate_basis, GradedOriginBasis.basis_from_origin_and_coordinates, FilteredFreeness.lifts_independent, FilteredFreeness.lifts_span}\leanok
-Если заданы базисы слоёв, корректные подъёмы, полный нулевой уровень и нулевой последний уровень, то объединение подъёмов даёт единственные координаты. Отдельно проверены критерий подъёма из однородного начала и перенос линейной независимости и порождения по ПБВ.
-\end{theorem}
-
-\begin{proof}\leanok
-Существование разложения доказывается вычитанием представителя каждого очередного символа. Для единственности берётся первый слой с ненулевой разностью коэффициентов.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/FiniteFilteredBasis.lean#L144}{Lean: \nolinkurl{evaluate_basis}}.
-\end{proof}
-
-\begin{problem}[Свободный модуль над спектральными коэффициентами]\label{goal:GlobalBasis}
-\notready\uses{goal:PlanarPairing,goal:MixedLift,thm:Basis}
-В рукописи ранги слоёв равны \(\binom{mn}{k}\) в степенях \(2k\) и нулю в нечётных степенях. Их сумма даёт глобальный ранг \(2^{mn}\) над полиномиальным подъёмом \(\widetilde R\). Для конкретной алгебры остаётся построить данные слоёв и применить критерий базиса. Общая теорема сравнения сама по себе этого ранга не утверждает.
-\end{problem}
-
-\section{Малые размерности и геометрические следствия}
-
-\begin{theorem}[Два произведения в размере один на один]\label{thm:OneOne}
-\lean{GlOneOneClassicalCentralizer.poisson_G_zero_iff_polynomial_pairs, GlOneOneCentralizer.commutes_T_iff_polynomial_pairs, GlOneOne.classical_pair_square, GlOneOne.quantum_pair_square}\leanok
-Пусть \(a=E_{11}, b=E_{22}\). В обоих централизаторах элементы имеют вид полиномиальных пар над \(K[a,b]\). Для \(w=E_{12}E_{21}\) в \(S\) имеем \(w^2=0\). Для того же упорядоченного произведения \(v\) в \(U\) имеем \(v^2=(a+b)v\).
-\end{theorem}
-
-\begin{proof}\leanok
-В классическом случае действует внешнее умножение. В квантовом случае перестановка двух нечётных букв даёт дополнительный диагональный член. Нулевое собственное значение присоединённого действия выделяет два допустимых типа упорядоченных мономов.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/GlOneOneClassicalCentralizer.lean#L174}{Lean: \nolinkurl{poisson_G_zero_iff_polynomial_pairs}}.
-\end{proof}
-
-\begin{theorem}[Размеры образа и коммутанта в особом волокне]\label{thm:SixSeven}
-\lean{DegenerateFiber.commutant_normalForm, DegenerateFiber.image_iff_normalForm_constraint, RectangularSubsetAction.image_eq_span}\leanok
-Для \(\mathcal B_s=K[\lambda,t]/(\lambda^2,t^2)\) на \(\Lambda^2\mathcal B_s\) коммутант описывается семью параметрами. Образ симметричных тензоров выделяется одним независимым линейным равенством и имеет размерность шесть.
-\end{theorem}
-
-\begin{proof}\leanok
-Явное решение уравнений коммутирования даёт нормальную форму матрицы. Дополнительный оператор нарушает уравнение образа. Это объясняет, почему при специализации коммутант приходится вычислять заново.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/DegenerateFiber.lean#L108}{Lean: \nolinkurl{commutant_normalForm}}.
-\end{proof}
-
-\begin{theorem}[Расщепление и монодромия]\label{thm:SplitGrid}
-\lean{AffineSpectralCRT.readGrid_bijective, FullPermutationMonodromy.full_of_two_transitive}\leanok
-На аффинной сетке с различными временными координатами отображение оценки спектрального фактора в функции на узлах биективно. Для конечной группы перестановок доказан критерий полноты из двойной транзитивности и наличия транспозиции.
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:Spectral}
-Интерполяция отделяет узлы. В групповом аргументе сопряжения дают все транспозиции. Применение критерия к глобальному комплексному накрытию использует геометрическое продолжение из §7 рукописи.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/AffineSpectralCRT.lean#L421}{Lean: \nolinkurl{readGrid_bijective}}.
-\end{proof}
-
-\begin{theorem}[Дискриминант и избыток в коммутанте]\label{thm:Collision}
-\lean{SimpleCollisionBlocks.Matrix2.quadratic_trace_discriminant, CollisionSubsetMasks.collision_pair_count, DoubleDoubleJump.commutant_dimension}\leanok
-Для двойной точки \(u^2=\varepsilon\) дискриминант следового спаривания равен \(4\varepsilon\). При перестановке двух из \(d\) точек число движущихся пар \(k\)-подмножеств равно \(\binom{d-2}{k-1}\) для \(1\le k<d\). Для модели с одной компонентой длины четыре и остальными простыми точками избыток в средних степенях равен \(\binom{d-4}{k-2}\).
-\end{theorem}
-
-\begin{proof}\leanok\uses{thm:SixSeven}
-Следовая матрица вычисляется в базисе \(1,u\). В первом подсчёте выбираются \(k-1\) неподвижных точек. Во втором дополнительный параметр нормальной формы возникает только при выборе двух позиций из компоненты длины четыре. Глобальное описание множества скачков и его коразмерность четыре доказаны в тексте рукописи.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/SimpleCollisionBlocks.lean#L76}{Lean: \nolinkurl{quadratic_trace_discriminant}}.
-\end{proof}
-
-\begin{theorem}[Квадратичные плоскости и столкновение наклонов]\label{thm:Gaudin}
-\lean{GaudinPlaneCoordinates.kernel_eq_constants, GaudinPlaneCoordinates.cartan_correction, SpectralInfinityVelocity.projective_velocity}\leanok
-Парные координаты \((a_i-a_j)/(\mu_i-\mu_j)\) определяют коэффициенты \(a_i\) с точностью до общей константы. При симметризации упорядоченных произведений возникает вычисленная диагональная поправка. Для смешанного столкновения проверено решение касательной системы в проективных координатах.
-\end{theorem}
-
-\begin{proof}\leanok
-В первом утверждении выбирается один опорный индекс. Разность двух порядков произведения выражается через диагональ. Касательная скорость получается исключением переменной в двух линейных уравнениях. Компактификация квадратичных плоскостей через \(\overline M_{0,m+n+1}\) в §7 использует теорему Агирре, Фельдера и Веселова.
-\href{https://github.com/Warlordg9/glmn-lean-verification/blob/d6c64f781a9d6c9f021689a94db90aa7c7e037dc/lean/GaudinPlaneCoordinates.lean#L43}{Lean: \nolinkurl{kernel_eq_constants}}.
-\end{proof}
+\input{sections/classical}
+\input{sections/quantum}
+\input{sections/comparison}
+\input{sections/geometry}
