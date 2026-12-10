@@ -1,6 +1,6 @@
 # Lean Blueprint · Алгебра сдвига аргумента для $\mathfrak{gl}_{m\mid n}$
 
-[Читать новую версию в PDF](blueprint.pdf) · [69 объявлений Lean с объяснениями](declarations.md) · [Указатель 260 модулей](modules.md) · [Рукопись](../manuscript/Glmn_Polynomial_Equality.pdf) · [Где в литературе находится каждое используемое утверждение](sources.md)
+[Скачать Blueprint в PDF](blueprint.pdf) · [69 объявлений Lean с объяснениями](declarations.md) · [Указатель 260 модулей](modules.md) · [Статья и оглавление](../manuscript/README.md) · [Где в литературе находится каждое используемое утверждение](sources.md)
 
 ## Как читать
 
@@ -46,17 +46,6 @@ flowchart TD
 
 ## Воспроизведение
 
-Требуются версия Lean из [lean-toolchain](../lean-toolchain), Python 3.11 или новее, Graphviz и TeX Live с XeLaTeX, latexmk и русскими переносами. Для установки Python-пакета `pygraphviz` из исходников нужны также заголовочные файлы Graphviz. Команды выполняются из корня репозитория.
-
-```bash
-python3 -m pip install leanblueprint==0.0.20
-lake build
-leanblueprint web
-leanblueprint checkdecls
-leanblueprint pdf
-leanblueprint serve
-```
-
-Команда `web` создаёт веб-версию с интерактивным графом и список имён `blueprint/lean_decls`. Команда `checkdecls` загружает скомпилированные модули этой библиотеки и ищет каждое имя в окружении Lean. Она завершится с ошибкой при неизвестном имени. Статус математического утверждения определяется его сигнатурой и доказательством. PDF собирается в `blueprint/print/print.pdf`. Указатель обновляется командой `python3 blueprint/module_index.py`.
+[Команды сборки веб-версии и PDF](../docs/reproduce.md#lean-blueprint) · [Статус главных теорем](../docs/formalization.md)
 
 [Исходник карты](src/content.tex) · [Проверка объявлений](CheckDecls.lean) · [Lean Blueprint](https://github.com/PatrickMassot/leanblueprint)
