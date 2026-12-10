@@ -1,0 +1,7 @@
+/web/
+/print/
+/lean_decls
+/src/*.paux
+/src/*.log
+/src/__pycache__/
+/src/packages/__pycache__/

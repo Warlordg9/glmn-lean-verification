@@ -262,3 +262,8 @@ roots = [
   "HessenbergFrozenBalance",
   "HessenbergMultiplicationBridge",
 ]
+
+[[lean_exe]]
+name = "checkdecls"
+srcDir = "blueprint"
+root = "CheckDecls"

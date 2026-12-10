@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{fontspec,polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont[Path=../../manuscript/fonts/,ItalicFont=NewCM10-Italic.otf,BoldFont=NewCM10-Bold.otf,BoldItalicFont=NewCM10-BoldItalic.otf]{NewCM10-Regular.otf}
+\newfontfamily\cyrillicfont[Path=../../manuscript/fonts/,ItalicFont=NewCM10-Italic.otf,BoldFont=NewCM10-Bold.otf,BoldItalicFont=NewCM10-BoldItalic.otf]{NewCM10-Regular.otf}
+\setmonofont[Path=../../manuscript/fonts/,Scale=.86]{NewCMMono10-Regular.otf}
+\newfontfamily\cyrillicfonttt[Path=../../manuscript/fonts/,Scale=.86]{NewCMMono10-Regular.otf}
+\usepackage{amsmath,amsthm,unicode-math}
+\setmathfont[Path=../../manuscript/fonts/]{NewCMMath-Regular.otf}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{245078}
+\hypersetup{colorlinks,linkcolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Карта формализации сдвига аргумента в Lean 4}}
+\renewcommand{\proofname}{Доказательство}
+\newcommand{\leanok}{}
+\newcommand{\notready}{}
+\newcommand{\lean}[1]{}
+\newcommand{\uses}[1]{}
+\setlength{\emergencystretch}{3em}
+\input{common}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}
